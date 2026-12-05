@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>主题文献综述 · 2026-12-05（效应子靶标：知道之后能做什么（第二轮））</title>
+<style>
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root{
+  /* Claude-style warm neutral palette */
+  --ink:#1f1e1d;
+  --ink-2:#4a4741;
+  --ink-3:#78746c;
+  --paper:#faf9f5;
+  --paper-2:#f0eee6;
+  --panel:#ffffff;
+  --line:#e5e2d9;
+  --line-2:#efede5;
+  --signal:#c15f3c;        /* clay — links & structure */
+  --signal-soft:#faece5;
+  --accent:#d97757;        /* Claude orange — small marks only */
+
+  /* direction hues, desaturated to sit in the warm register */
+  --d1:#7c63a6;   /* 定位与克隆 */
+  --d2:#3e6b9e;   /* GWAS */
+  --d3:#a67c2e;   /* 泛基因组 */
+  --d4:#4a7c59;   /* 作物抗病 */
+  --d5:#a8556e;   /* NLR 与免疫受体 */
+
+  --warn:#8a6420;
+  --warn-bg:#fbf3e4;
+
+  --radius:14px;
+  --radius-sm:9px;
+  --maxw:1140px;
+  --shadow:0 1px 2px rgba(31,30,29,.04), 0 6px 20px rgba(31,30,29,.035);
+
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Source Han Sans SC","Segoe UI","Microsoft YaHei",sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Charter,Georgia,"Songti SC","Source Han Serif SC","Noto Serif CJK SC",serif;
+  --mono:"SF Mono",ui-monospace,SFMono-Regular,Menlo,"JetBrains Mono",Consolas,monospace;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16.5px;
+  line-height:1.75;
+  letter-spacing:.004em;
+  -webkit-font-smoothing:antialiased;
+}
+
+a{color:var(--signal);text-decoration:none;border-bottom:1px solid rgba(193,95,60,.3)}
+a:hover{border-bottom-color:var(--signal)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:4px}
+
+.skip{
+  position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;
+  padding:10px 16px;z-index:99;border:0
+}
+.skip:focus{left:12px;top:12px}
+
+/* ============================================================
+   MASTHEAD
+   ============================================================ */
+.masthead{
+  background:var(--paper);
+  color:var(--ink);
+  border-bottom:1px solid var(--line);
+}
+.masthead .inner{max-width:var(--maxw);margin:0 auto;padding:66px 28px 38px}
+
+.eyebrow{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--ink-3);
+  margin:0 0 20px;
+}
+
+.masthead h1{
+  font-family:var(--serif);
+  font-weight:400;
+  /* one line at every width: 13 CJK glyphs must fit the container */
+  font-size:clamp(20px,4.2vw,46px);
+  line-height:1.18;
+  letter-spacing:-.014em;
+  margin:0 0 12px;
+  color:var(--ink);
+  white-space:nowrap;
+}
+.masthead h1 em{
+  font-style:normal;
+  color:var(--accent);
+}
+
+.masthead .lede{
+  margin:20px 0 0;
+  max-width:60ch;
+  color:var(--ink-2);
+  font-size:16px;
+  line-height:1.68;
+}
+
+.meta{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:1px;
+  background:var(--line);
+  border:1px solid var(--line);
+  margin:36px 0 0;
+  border-radius:var(--radius-sm);
+  overflow:hidden;
+}
+.meta>div{background:var(--panel);padding:15px 17px}
+.meta dt{
+  font-family:var(--mono);
+  font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);margin:0 0 6px;
+}
+.meta dd{margin:0;font-size:14px;color:var(--ink)}
+
+/* ============================================================
+   HERO — the supply strip (signature)
+   ============================================================ */
+.hero{
+  background:var(--paper-2);
+  border-bottom:1px solid var(--line);
+}
+.hero .inner{max-width:var(--maxw);margin:0 auto;padding:54px 28px 48px}
+
+.hero h2{
+  font-family:var(--serif);
+  font-size:clamp(23px,3.2vw,34px);
+  font-weight:400;
+  line-height:1.28;
+  margin:0 0 16px;
+  max-width:32ch;
+  letter-spacing:-.008em;
+}
+.hero h2 b{color:var(--accent);font-weight:500}
+
+.hero .hero-lede{
+  margin:0 0 30px;
+  max-width:66ch;
+  color:var(--ink-2);
+  font-size:15.5px;
+}
+.hero .hero-lede b{color:var(--ink);font-weight:600}
+
+/* supply strip */
+.strip{
+  display:flex;
+  height:88px;
+  border-radius:var(--radius-sm);
+  overflow:hidden;
+  border:1px solid var(--line);
+  background:var(--panel);
+}
+.seg{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:0 16px;
+  cursor:pointer;
+  border:0;
+  font:inherit;
+  color:#fff;
+  text-align:left;
+  transition:filter .18s ease;
+  min-width:0;
+}
+.seg:hover{filter:brightness(1.1)}
+.seg[aria-pressed="true"]{box-shadow:inset 0 0 0 2px rgba(255,255,255,.8)}
+.seg .sg-n{font-family:var(--serif);font-size:28px;font-weight:400;line-height:1}
+.seg .sg-l{
+  font-size:11.5px;letter-spacing:.02em;margin-top:7px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.95;
+}
+.seg.zero{background:var(--paper-2)!important;color:var(--ink-3);box-shadow:inset 0 0 0 1px var(--line)}
+.seg.zero .sg-n{color:var(--ink-3)}
+.seg[data-dir="d1"]{background:var(--d1)}
+.seg[data-dir="d2"]{background:var(--d2)}
+.seg[data-dir="d3"]{background:var(--d3)}
+.seg[data-dir="d4"]{background:var(--d4)}
+.seg[data-dir="d5"]{background:var(--d5)}
+
+.strip-note{
+  margin:14px 0 0;
+  font-size:13.5px;
+  color:var(--ink-3);
+}
+.strip-note code{
+  font-family:var(--mono);font-size:12.5px;
+  background:var(--paper);border:1px solid var(--line);
+  padding:1px 6px;border-radius:4px;color:var(--ink-2);
+}
+
+/* ============================================================
+   SHELL / TOC
+   ============================================================ */
+.shell{
+  max-width:var(--maxw);
+  margin:0 auto;
+  padding:48px 28px 90px;
+  display:grid;
+  grid-template-columns:212px minmax(0,1fr);
+  gap:52px;
+  align-items:start;
+}
+
+.toc{position:sticky;top:26px;font-size:13.5px;max-height:calc(100vh - 52px);overflow-y:auto;padding-right:4px}
+.toc h2{
+  font-family:var(--mono);
+  font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-3);margin:0 0 14px;font-weight:500;
+}
+.toc ol{list-style:none;margin:0 0 26px;padding:0;counter-reset:t}
+.toc li{margin:0 0 2px}
+.toc a{
+  display:block;padding:6px 11px;border-radius:8px;
+  border:0;
+  color:var(--ink-2);line-height:1.42;
+  transition:background .15s ease,color .15s ease;
+}
+.toc a:hover{background:var(--paper-2);color:var(--ink)}
+.toc a.is-active{
+  background:var(--paper-2);color:var(--ink);font-weight:600;
+}
+.toc .toc-n{font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-right:6px}
+
+.filter h2{
+  font-family:var(--mono);
+  font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-3);margin:0 0 12px;font-weight:500;
+}
+.filter-btns{display:flex;flex-direction:column;gap:5px}
+.fbtn{
+  font-family:var(--sans);font-size:12.5px;text-align:left;width:100%;
+  padding:8px 12px;border-radius:8px;cursor:pointer;
+  border:1px solid var(--line);background:var(--panel);color:var(--ink-2);
+  transition:all .15s ease;
+}
+.fbtn:hover{border-color:#cfcabd;color:var(--ink)}
+.fbtn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+
+@media (max-width:940px){
+  .shell{grid-template-columns:minmax(0,1fr);gap:34px;padding-top:34px}
+  .toc{position:static;max-height:none;overflow:visible}
+  .toc ol{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:20px}
+  .toc li{margin:0}
+  .toc a{padding:5px 10px;border:1px solid var(--line);background:var(--panel)}
+  .toc a.is-active{border-color:var(--signal)}
+}
+
+/* ============================================================
+   SECTIONS
+   ============================================================ */
+.section{margin:0 0 62px;scroll-margin-top:24px}
+.section-head{
+  display:flex;align-items:baseline;gap:14px;
+  padding-bottom:14px;margin-bottom:28px;
+  border-bottom:1px solid var(--line);
+}
+.section-head .sh-k{
+  display:inline-flex;align-items:center;
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;
+  color:var(--ink-2);background:var(--paper-2);
+  border:1px solid var(--line);
+  padding:4px 11px;border-radius:20px;
+  align-self:center;flex:none;
+}
+.section-head .sh-k::before{
+  content:"";display:inline-block;width:7px;height:7px;border-radius:50%;
+  margin-right:8px;background:var(--ink-3);
+}
+.section-head h2{
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(21px,2.5vw,28px);line-height:1.25;margin:0;
+  letter-spacing:-.008em;
+}
+.section-head .sh-count{
+  font-family:var(--mono);font-size:11.5px;color:var(--ink-3);
+  margin-left:auto;flex:none;
+}
+.section[data-dir="d1"] .sh-k::before{background:var(--d1)}
+.section[data-dir="d2"] .sh-k::before{background:var(--d2)}
+.section[data-dir="d3"] .sh-k::before{background:var(--d3)}
+.section[data-dir="d4"] .sh-k::before{background:var(--d4)}
+.section[data-dir="d5"] .sh-k::before{background:var(--d5)}
+
+.section-note{
+  font-size:14px;color:var(--ink-2);
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--radius);padding:14px 18px;margin:0 0 26px;
+}
+
+h3.sub{
+  font-family:var(--serif);font-size:18px;font-weight:400;
+  margin:36px 0 14px;letter-spacing:-.005em;
+}
+h3.sub:first-child{margin-top:0}
+
+p{margin:0 0 13px}
+p:last-child{margin-bottom:0}
+
+/* ============================================================
+   OVERVIEW
+   ============================================================ */
+.takeaways{list-style:none;margin:0 0 34px;padding:0;counter-reset:tk}
+.takeaways li{
+  position:relative;
+  padding:0 0 0 40px;
+  margin:0 0 20px;
+  color:var(--ink-2);
+}
+.takeaways li::before{
+  counter-increment:tk;content:counter(tk,decimal-leading-zero);
+  position:absolute;left:0;top:4px;
+  font-family:var(--serif);font-size:15px;
+  color:var(--accent);
+}
+.takeaways li b{color:var(--ink);font-weight:600}
+
+/* scan table */
+.table-wrap{
+  overflow-x:auto;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:var(--panel);
+  box-shadow:var(--shadow);
+}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:660px}
+caption{
+  text-align:left;padding:16px 18px 0;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-3);
+}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line-2)}
+thead th{
+  font-family:var(--mono);font-size:11px;font-weight:500;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);
+  border-bottom:1px solid var(--line);
+}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f8f7f1}
+td.num{font-family:var(--mono);font-size:12.5px;color:var(--ink-3);white-space:nowrap}
+td.dircell{white-space:nowrap}
+.dirdot{
+  display:inline-block;width:9px;height:9px;border-radius:50%;
+  margin-right:7px;vertical-align:1px;
+  background:var(--ink-3);          /* default: 专项标签用中性点 */
+}
+.filter-btns+.fgroup{margin-top:14px}
+.fgroup{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);margin:0 0 8px;
+}
+.coverage{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:22px 24px;margin:0 0 30px;
+}
+.cov-title{font-family:var(--serif);font-size:18px;font-weight:400;margin:0 0 7px}
+.cov-note{font-size:13.3px;color:var(--ink-3);line-height:1.62;margin:0 0 16px}
+.cov-group{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);margin:16px 0 2px;
+}
+.cov-group:first-of-type{margin-top:0}
+.cov-row{
+  display:grid;grid-template-columns:12px minmax(0,1fr) 34px auto;
+  align-items:baseline;gap:10px;padding:7px 0;
+  border-bottom:1px solid var(--line-2);
+}
+.cov-row:last-child{border-bottom:0}
+.cov-dir{font-size:13.7px;color:var(--ink-2);line-height:1.45}
+.cov-n{font-family:var(--mono);font-size:12.5px;color:var(--ink);text-align:right}
+.cov-refs{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);white-space:nowrap}
+.cov-row.zero .cov-dir,.cov-row.zero .cov-refs{color:var(--ink-3)}
+.cov-row.zero .cov-n{color:var(--warn)}
+.cov-row.zero .dirdot{background:var(--line)}
+[data-dir="d1"] .dirdot,[data-dir="d1"].dirdot{background:var(--d1)}
+[data-dir="d2"] .dirdot,[data-dir="d2"].dirdot{background:var(--d2)}
+[data-dir="d3"] .dirdot,[data-dir="d3"].dirdot{background:var(--d3)}
+[data-dir="d4"] .dirdot,[data-dir="d4"].dirdot{background:var(--d4)}
+[data-dir="d5"] .dirdot,[data-dir="d5"].dirdot{background:var(--d5)}
+
+/* ============================================================
+   PAPER CARD
+   ============================================================ */
+.paper{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  margin:0 0 24px;
+  overflow:hidden;
+  scroll-margin-top:22px;
+}
+.paper.is-hidden{display:none}
+
+.paper-head{padding:24px 26px 20px;border-bottom:1px solid var(--line-2)}
+.paper-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.paper-idx{
+  font-family:var(--serif);font-size:15px;
+  color:var(--ink-2);background:var(--paper-2);
+  border:1px solid var(--line);
+  width:34px;height:34px;flex:none;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:50%;
+}
+
+.paper-kind{
+  font-family:var(--mono);font-size:11px;letter-spacing:.06em;
+  color:var(--ink-3);text-transform:uppercase;
+}
+
+.paper-head h3{
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(19px,2.4vw,23px);line-height:1.38;
+  margin:0 0 8px;letter-spacing:-.006em;
+}
+.paper .orig{
+  font-family:var(--serif);
+  font-size:15.5px;color:var(--ink-2);line-height:1.58;
+  margin:0 0 14px;font-style:italic;
+}
+.paper .orig .zh{
+  display:inline-block;font-style:normal;
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink-3);background:var(--paper-2);
+  border:1px solid var(--line);border-radius:6px;
+  padding:3px 9px;margin-right:10px;vertical-align:2px;
+}
+
+.src{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:12.5px;color:var(--ink-2);
+  margin:0 0 10px;
+}
+.src .journal{font-weight:600;color:var(--ink)}
+.src .sep{color:var(--line);}
+.src time{color:var(--ink-2)}
+
+.badge{
+  display:inline-flex;align-items:center;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;
+  padding:3px 10px;border-radius:20px;
+  border:1px solid var(--line);background:var(--paper-2);color:var(--ink-2);
+}
+.badge.ok{border-color:rgba(74,124,89,.32);background:#eef3ef;color:#3d6849}
+.badge.alt{border-color:rgba(166,124,46,.3);background:#faf4e8;color:#7d5c1f}
+.badge.na{border-color:rgba(138,100,32,.32);background:var(--warn-bg);color:var(--warn)}
+
+.authors{
+  font-size:13.5px;color:var(--ink-3);line-height:1.6;margin:12px 0 0;
+  padding-top:12px;border-top:1px dashed var(--line);
+}
+.authors b{color:var(--ink-2);font-weight:600}
+.authors .lbl{font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-right:6px}
+
+/* author profiles — first author + corresponding authors (unit + research focus) */
+.bios{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;
+  padding:20px 26px;border-bottom:1px solid var(--line-2);
+}
+.bio{
+  background:var(--paper);border:1px solid var(--line);
+  border-radius:var(--radius-sm);padding:15px 17px;
+}
+.bio-role{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--accent);margin:0 0 8px;
+}
+.bio-name{
+  font-family:var(--serif);font-size:16px;font-weight:400;
+  color:var(--ink);margin:0 0 6px;line-height:1.35;
+}
+.bio-unit{
+  font-size:12.6px;color:var(--ink-3);line-height:1.55;
+  margin:0 0 10px;padding-bottom:10px;border-bottom:1px dashed var(--line);
+}
+.bio-dir{font-size:13.9px;color:var(--ink-2);line-height:1.68;margin:0}
+.bio-dir span{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink-3);display:block;margin-bottom:4px;
+}
+
+/* abstract — sentence-by-sentence bilingual pairs (EN line above, ZH line below) */
+.abstract{
+  background:var(--paper-2);
+  padding:20px 26px 22px;
+}
+.abs-head{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink-3);margin:0 0 15px;
+}
+.pair{padding:13px 0;border-top:1px dashed var(--line)}
+.pair:first-of-type{border-top:0;padding-top:0}
+.pair:last-of-type{padding-bottom:0}
+.s-en{
+  font-family:var(--serif);
+  font-size:14.4px;line-height:1.7;
+  color:var(--ink-3);margin:0 0 6px;letter-spacing:.002em;
+}
+.s-zh{
+  font-size:15px;line-height:1.8;
+  color:var(--ink);margin:0;
+}
+.abs-none{
+  font-size:14px;line-height:1.7;color:var(--warn);margin:0;
+}
+
+/* prompts */
+.prompts{padding:6px 26px 22px}
+.prompt{
+  padding:18px 0 0;
+  margin:0;
+}
+.prompt+.prompt{border-top:1px solid var(--line-2);margin-top:6px}
+.prompt h4{
+  display:flex;align-items:baseline;gap:10px;
+  font-size:13.5px;font-weight:500;color:var(--ink);
+  margin:0 0 9px;letter-spacing:.01em;
+}
+.pk{
+  font-family:var(--mono);font-size:10px;font-weight:500;
+  letter-spacing:.07em;color:var(--signal);
+  border:1px solid rgba(193,95,60,.25);
+  background:var(--signal-soft);
+  padding:3px 8px;border-radius:6px;flex:none;
+  position:relative;top:-1px;
+}
+.prompt p{font-size:14.8px;color:var(--ink-2);margin:0 0 10px}
+.prompt p:last-child{margin-bottom:0}
+.prompt ul{margin:0 0 10px;padding-left:0;list-style:none}
+.prompt li{
+  position:relative;padding-left:18px;margin-bottom:8px;
+  font-size:14.8px;color:var(--ink-2);
+}
+.prompt li::before{
+  content:"";position:absolute;left:3px;top:.72em;
+  width:5px;height:5px;border-radius:50%;background:#cdc8ba;
+}
+.prompt li:last-child{margin-bottom:0}
+.prompt strong{color:var(--ink);font-weight:600}
+.prompt em{font-style:normal;background:var(--paper-2);padding:1px 5px;border-radius:4px}
+
+.prompt.na{opacity:.94}
+.prompt.na .pk{color:var(--warn);border-color:rgba(138,100,32,.35);background:var(--warn-bg)}
+.prompt.na p{color:var(--warn)}
+.prompt.na li::before{background:var(--warn)}
+
+.readnote{
+  background:var(--paper-2);
+  border-top:1px solid var(--line-2);
+  padding:16px 26px;
+  font-size:13.8px;color:var(--ink-2);
+}
+.readnote b{color:var(--ink)}
+
+.hairline{
+  margin:0;border:0;border-top:1px dashed var(--line);
+}
+
+/* ============================================================
+   TOP 3 / TEAMS / MORE / METHOD
+   ============================================================ */
+.rank{list-style:none;margin:0;padding:0;counter-reset:r}
+.rank li{
+  display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:24px 26px;margin:0 0 16px;
+}
+.rank .rk{
+  font-family:var(--serif);font-size:30px;font-weight:400;
+  color:#d8d4c8;line-height:1;letter-spacing:-.02em;
+}
+.rank li:first-child .rk{color:var(--accent)}
+.rank h3{
+  font-family:var(--serif);font-size:18px;font-weight:400;
+  margin:0 0 8px;line-height:1.42;
+}
+.rank p{font-size:14.5px;color:var(--ink-2);margin:0}
+
+.teamgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.team{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:22px 24px;
+}
+.team h3{
+  font-family:var(--serif);font-size:16.5px;font-weight:400;
+  margin:0 0 8px;line-height:1.4;
+}
+.team .aff{
+  font-family:var(--mono);font-size:11.5px;color:var(--ink-3);
+  letter-spacing:.02em;margin:0 0 10px;
+}
+.team p{font-size:14px;color:var(--ink-2);margin:0}
+
+.moregrid{display:grid;gap:16px}
+.moregroup{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;
+}
+.moregroup>header{
+  padding:16px 22px;border-bottom:1px solid var(--line-2);
+  background:var(--paper-2);
+}
+.moregroup>header h3{
+  font-family:var(--serif);font-size:16.5px;font-weight:400;margin:0;
+}
+.moregroup>header p{
+  font-family:var(--mono);font-size:11px;color:var(--ink-3);
+  margin:5px 0 0;letter-spacing:.03em;
+}
+.morelist{list-style:none;margin:0;padding:0}
+.morelist li{padding:15px 20px;border-bottom:1px solid var(--line-2);font-size:14px;color:var(--ink-2)}
+.morelist li:last-child{border-bottom:0}
+.morelist .mt{display:block;color:var(--ink);font-weight:600;margin-bottom:4px;line-height:1.45}
+.morelist .mm{
+  font-family:var(--mono);font-size:11.5px;color:var(--ink-3);
+  display:block;margin-bottom:5px;
+}
+.morelist .md{margin:0;font-size:13.8px}
+/* section B items carry no per-item badge: the section header already
+   states the membership rule, and a "预印本" tag would be false for the
+   journal items listed there. */
+
+.methodblock{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:26px 28px;margin:0 0 18px;
+}
+.methodblock h3{
+  font-family:var(--serif);font-size:17px;font-weight:400;margin:0 0 12px;
+}
+.methodblock p{font-size:14.3px;color:var(--ink-2)}
+
+.ifbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.ifchip{
+  font-family:var(--mono);font-size:12px;
+  border:1px solid var(--line);border-radius:var(--radius-sm);
+  padding:8px 12px;background:var(--paper-2);color:var(--ink-2);
+}
+.ifchip.yes{border-color:rgba(74,124,89,.32);background:#eef3ef;color:#3d6849}
+.ifchip.no{border-color:rgba(166,124,46,.3);background:#faf4e8;color:#7d5c1f}
+
+.alert{
+  border:1px solid var(--warn);
+  background:var(--warn-bg);
+  border-radius:var(--radius);
+  padding:20px 24px;
+  margin:0 0 22px;
+}
+.alert h3{
+  font-family:var(--serif);font-size:17px;font-weight:400;
+  margin:0 0 10px;color:#6b4a14;
+}
+.alert p,.alert li{font-size:14.3px;color:#6b4a14}
+.alert ul{margin:0;padding-left:20px}
+.alert li{margin-bottom:7px}
+
+pre{
+  font-family:var(--mono);font-size:12.3px;line-height:1.66;
+  background:#26251f;color:#e8e4da;
+  padding:20px 22px;border-radius:var(--radius-sm);
+  overflow-x:auto;margin:14px 0 0;
+}
+pre .cm{color:#9c968a}
+
+.foot{
+  max-width:var(--maxw);margin:0 auto;padding:0 28px 70px;
+  font-size:13px;color:var(--ink-3);
+}
+.foot .rule{border:0;border-top:1px solid var(--line);margin:0 0 18px}
+
+.empty{
+  display:none;
+  padding:40px 24px;text-align:center;
+  background:var(--panel);border:1px dashed var(--line);
+  border-radius:var(--radius);color:var(--ink-3);font-size:14.5px;
+}
+.empty.is-on{display:block}
+
+/* ============================================================
+   PRINT
+   ============================================================ */
+@media print{
+  :root{--paper:#fff;--paper-2:#fff;--panel:#fff;--shadow:none}
+  body{font-size:11pt;background:#fff}
+  .masthead{background:#fff;color:#000;border-bottom:1px solid #ccc}
+  .masthead h1{color:#000}
+  .masthead h1 em{color:#8a3f22}
+  .masthead .lede,.meta dt{color:#333}
+  .meta{background:#ddd;border-color:#ddd}
+  .meta>div{background:#fff}
+  .meta dd{color:#000}
+  .toc,.filter,.skip,.strip-note{display:none}
+  .shell{display:block;padding:0 0 20px;max-width:none}
+  .hero,.hero .inner,.masthead .inner{padding-left:0;padding-right:0}
+  .paper,.rank li,.team,.moregroup,.methodblock,.table-wrap{break-inside:avoid;box-shadow:none}
+  .section{break-before:auto}
+  a{color:#000;border:0}
+  .seg{color:#fff}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+
+@media (max-width:620px){
+  .masthead .inner,.hero .inner,.shell{padding-left:18px;padding-right:18px}
+  .paper-head,.prompts,.readnote{padding-left:18px;padding-right:18px}
+  .strip{height:auto;flex-direction:column}
+  .seg{flex:0 0 auto!important;flex-direction:row;align-items:center;gap:10px;padding:11px 14px}
+  .seg .sg-l{margin-top:0}
+  .rank li{grid-template-columns:1fr;gap:8px}
+  .rank .rk{font-size:18px}
+}
+
+/* ============================================================
+   每日文献简报 · 增量组件
+   ------------------------------------------------------------
+   本文件只做「加法」：不覆盖 assets/report.css 中任何既有规则，
+   仅补齐日报所需的组件，全部复用同一套设计 token。
+   禁止事项（继承 配置.md 第 8 节）：卡片不得使用方向色、禁止左侧色条。
+   ============================================================ */
+
+/* ---------- 方向胶囊（卡片内） ---------- */
+.dirchips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:3px 11px 3px 9px;
+  border:1px solid var(--line);
+  border-radius:20px;
+  background:var(--paper-2);
+  color:var(--ink-2);
+  font-size:12px;
+  line-height:1.6;
+  letter-spacing:.01em;
+  white-space:nowrap;
+}
+.chip-dot{width:6px;height:6px;border-radius:50%;background:var(--ink-3);flex:0 0 auto}
+.chip[data-c="d1"] .chip-dot{background:var(--d1)}
+.chip[data-c="d2"] .chip-dot{background:var(--d2)}
+.chip[data-c="d3"] .chip-dot{background:var(--d3)}
+.chip[data-c="d4"] .chip-dot{background:var(--d4)}
+.chip[data-c="d5"] .chip-dot{background:var(--d5)}
+.chip[data-c="t1"] .chip-dot,
+.chip[data-c="t2"] .chip-dot,
+.chip[data-c="t3"] .chip-dot,
+.chip[data-c="t4"] .chip-dot,
+.chip[data-c="t5"] .chip-dot,
+.chip[data-c="t6"] .chip-dot,
+.chip[data-c="t7"] .chip-dot{background:var(--ink-3)}
+
+/* ---------- 来源层级标记 ---------- */
+.tier{
+  display:inline-block;
+  padding:1px 8px;
+  border:1px solid var(--line);
+  border-radius:20px;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.03em;
+  color:var(--ink-3);
+  background:var(--paper-2);
+}
+
+/* ---------- 速览表 ---------- */
+.glance{width:100%;border-collapse:collapse;font-size:15px}
+.glance caption{
+  caption-side:top;text-align:left;
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-3);padding:0 0 12px;
+}
+.glance thead th{
+  text-align:left;font-weight:600;font-size:12.5px;color:var(--ink-3);
+  padding:0 12px 10px 0;border-bottom:1px solid var(--line);white-space:nowrap;
+}
+.glance tbody td{padding:11px 12px 11px 0;border-bottom:1px solid var(--line-2);vertical-align:top}
+.glance .g-n,.glance .g-d,.glance .g-dt{font-family:var(--mono);font-size:12.5px;color:var(--ink-3);white-space:nowrap}
+.glance .g-t{min-width:15em}
+.glance .g-j{white-space:nowrap;font-size:13.5px;color:var(--ink-2)}
+
+/* ---------- 延伸阅读条目 ---------- */
+.paper.ext{background:var(--paper-2)}
+.paper.ext .paper-head h3{font-size:19px}
+
+/* ---------- 作者角色：未确认时用警示色区分 ---------- */
+.bio-role.warn{color:var(--warn);background:var(--warn-bg);border-color:rgba(138,100,32,.28)}
+
+/* ---------- 无法评估（Prompt 缺失） ---------- */
+.cannot{
+  margin:0;
+  padding:10px 14px;
+  border:1px solid rgba(138,100,32,.28);
+  border-radius:var(--radius-sm);
+  background:var(--warn-bg);
+  color:var(--warn);
+  font-size:14.5px;
+}
+
+/* ---------- 摘要不可得 ---------- */
+.abs-none{
+  padding:14px 18px;
+  border:1px solid rgba(138,100,32,.28);
+  border-radius:var(--radius-sm);
+  background:var(--warn-bg);
+  color:var(--warn);
+  font-size:14.5px;
+  line-height:1.7;
+  margin:0 26px 18px;
+}
+
+/* ---------- 打印与窄屏补丁 ---------- */
+@media print{
+  .chip,.tier{border-color:#000;color:#000;background:#fff}
+  .glance thead th,.glance tbody td{border-color:#000}
+  .cannot,.abs-none{border:1px solid #000;color:#000;background:#fff}
+}
+@media (max-width:620px){
+  .glance .g-j,.glance .g-d{display:none}
+  .abs-none{margin-left:18px;margin-right:18px}
+}
+
+/* ---------- 折叠附录（GitHub / 新闻长清单） ---------- */
+.morebox{
+  margin-top:14px;
+  border:1px solid var(--line);
+  border-radius:var(--radius-sm);
+  background:var(--panel);
+  padding:0;
+}
+.morebox>summary{
+  cursor:pointer;
+  padding:12px 16px;
+  font-size:14px;
+  color:var(--ink-2);
+  list-style:none;
+}
+.morebox>summary::-webkit-details-marker{display:none}
+.morebox>summary::before{content:"▸ ";color:var(--signal)}
+.morebox[open]>summary::before{content:"▾ "}
+.morebox>summary:hover{background:var(--paper-2)}
+.morebox>summary:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+.morebox .table-wrap{padding:0 16px 14px}
+@media print{
+  .morebox{border-color:#000}
+  .morebox>summary{display:none}
+  .morebox>div{display:block!important}
+}
+
+/* ---------- 主题聚合模式：主题综述章节 ---------- */
+.theme-intro{
+  margin:14px 0 20px;padding:16px 20px;
+  background:var(--paper-2);border-left:3px solid var(--accent);
+  border-radius:0 var(--radius-sm) var(--radius-sm) 0;line-height:1.9;
+}
+.theme-intro p{margin:0 0 10px}
+.theme-intro p:last-child{margin:0}
+.theme-h3{
+  margin:28px 0 12px;padding-bottom:7px;border-bottom:1px solid var(--line);
+  font-size:16px;font-weight:700;color:var(--ink);letter-spacing:.01em;
+}
+#theme p{margin:10px 0;line-height:1.9}
+#theme ul,#theme ol{margin:10px 0 16px;padding-left:24px;line-height:1.9}
+#theme li{margin:7px 0}
+#theme blockquote{
+  margin:14px 0;padding:10px 16px;border-left:3px solid var(--line-2);
+  background:var(--paper-2);color:var(--ink-2);border-radius:0 var(--radius-sm) var(--radius-sm) 0;
+}
+#theme table{margin:14px 0}
+@media print{
+  #theme{break-inside:auto}
+  .theme-h3{break-after:avoid}
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead"><div class="inner">
+<p class="eyebrow">主题文献综述 ｜ 2026-12-05 ｜ 隔日出刊 ｜ 主题聚合模式</p>
+<h1>植物抗病与基因组学<em>主题</em>文献综述</h1>
+<p class="lede">每隔一天 08:00 出刊：围绕一个主题，把<b>已收录的全部相关论文</b>重新组织成有脉络的综述，并补入该主题的新文献与开源项目动态——不再逐日追薄产出。</p>
+<dl class="meta">
+<div><dt>检索窗口</dt><dd>2026-12-04 → 2026-12-05（回看 7 天）</dd></div>
+<div><dt>来源层级</dt><dd>A 顶刊 / B 专业刊 / C 预印本<br>IF 为整数近似值</dd></div>
+<div><dt>主榜论文</dt><dd>2 篇<br>1 个核心方向有命中</dd></div>
+<div><dt>延伸阅读</dt><dd>2 条（预印本）</dd></div>
+<div><dt>AI4Science 项目</dt><dd>63 个 GitHub 项目<br>非同行评议</dd></div>
+<div><dt>领域动态</dt><dd>16 条命中方向<br>共 112 条植物学相关</dd></div>
+</dl>
+</div></header>
+<section class="hero"><div class="inner">
+<h2>本期主题：<b>效应子靶标：知道之后能做什么（第二轮）</b>（T04）</h2>
+<p class="hero-lede">回看窗口内共命中 <b>4</b> 篇，其中 <b>0</b> 篇在往期简报中已报过，本期只呈现<b>新增</b>的 2 篇——避免连续几天重复同一批论文。所有论文的<b>实际首发日均已逐条标注</b>。</p>
+<div class="strip" role="group" aria-label="本日核心方向供给分布，点击可筛选">
+<button class="seg zero" data-dir="d1" style="flex:1 1 9.0%" aria-pressed="false"><span class="sg-n">0</span><span class="sg-l">d1 · 定位与克隆</span></button>
+<button class="seg zero" data-dir="d2" style="flex:1 1 9.0%" aria-pressed="false"><span class="sg-n">0</span><span class="sg-l">d2 · GWAS</span></button>
+<button class="seg zero" data-dir="d3" style="flex:1 1 9.0%" aria-pressed="false"><span class="sg-n">0</span><span class="sg-l">d3 · 泛基因组</span></button>
+<button class="seg" data-dir="d4" style="flex:1 1 100.0%" aria-pressed="false"><span class="sg-n">2</span><span class="sg-l">d4 · 作物抗病</span></button>
+<button class="seg zero" data-dir="d5" style="flex:1 1 9.0%" aria-pressed="false"><span class="sg-n">0</span><span class="sg-l">d5 · NLR 与免疫受体</span></button>
+</div>
+<p class="strip-note">条宽 = 该<b>核心方向</b>本期新增篇数（虚线块表示 0 篇）。 当前筛选：<code id="filterState">全部方向</code></p>
+</div></section>
+<div class="shell">
+<nav class="toc" aria-label="目录"><h2>目录</h2><ol id="tocList">
+<li><a href="#overview"><span class="toc-n">00</span>本日速览</a></li>
+<li><a href="#d4"><span class="toc-n">d4</span>水稻与作物抗病基因</a></li>
+<li><a href="#top3"><span class="toc-n">06</span>精读 Top 3</a></li>
+<li><a href="#teams"><span class="toc-n">07</span>跟踪团队</a></li>
+<li><a href="#more"><span class="toc-n">08</span>延伸阅读</a></li>
+<li><a href="#github"><span class="toc-n">08a</span>AI4Science 项目</a></li>
+<li><a href="#news"><span class="toc-n">08c</span>国内外研究进展</a></li>
+<li><a href="#method"><span class="toc-n">09</span>检索与核实</a></li>
+</ol>
+<div class="filter"><h2>按方向筛选</h2>
+<div class="filter-btns"><button class="fbtn" data-filter="all" aria-pressed="true">全部方向</button></div>
+<p class="fgroup">核心方向</p><div class="filter-btns">
+<button class="fbtn" data-filter="d1" aria-pressed="false">抗病基因定位与克隆</button>
+<button class="fbtn" data-filter="d2" aria-pressed="false">GWAS / 关联分析</button>
+<button class="fbtn" data-filter="d3" aria-pressed="false">泛基因组</button>
+<button class="fbtn" data-filter="d4" aria-pressed="false">水稻与作物抗病基因</button>
+<button class="fbtn" data-filter="d5" aria-pressed="false">NLR 与植物免疫受体</button>
+</div><p class="fgroup">专项追踪</p><div class="filter-btns">
+<button class="fbtn" data-filter="t1" aria-pressed="false">作物抗病基因克隆与挖掘</button>
+<button class="fbtn" data-filter="t2" aria-pressed="false">群体水平泛基因组</button>
+<button class="fbtn" data-filter="t3" aria-pressed="false">大规模 GWAS 分析</button>
+<button class="fbtn" data-filter="t4" aria-pressed="false">AI / 大语言模型应用</button>
+<button class="fbtn" data-filter="t5" aria-pressed="false">AF3 结构预测与蛋白设计</button>
+<button class="fbtn" data-filter="t6" aria-pressed="false">免疫机制与 NLR-ID 演化</button>
+<button class="fbtn" data-filter="t7" aria-pressed="false">免疫 Decoy 诱饵蛋白</button>
+</div></div></nav>
+<main id="main">
+<div class="empty" id="emptyState">当前方向筛选下没有论文。</div>
+<section class="section" id="overview">
+<div class="section-head"><span class="sh-k">00</span><h2>本日速览</h2><span class="sh-count">2 篇 / 12 方向</span></div>
+<div class="alert"><h3>⚠️ 必读：本期是「主题综述」而不是「当日新增清单」</h3><p>从本期起改为<b>隔日出刊的主题聚合模式</b>：每期聚焦一个主题，把<b>已收录的历史论文</b>重新组织成有脉络的综述。所以「本日新增」这个数字<b>不再是本期的重点</b>，新增为 0 或很少都<b>不影响出刊</b>。</p><p>本期主题：<b>效应子靶标：知道之后能做什么（第二轮）（T04）</b>。综述正文见下方 05 主题综述章节。</p></div>
+<div class="alert"><h3>本期新增与分层</h3><p>本期生成完整论文卡片 <b>2 篇</b>；另有 <b>G 层 63 个 GitHub 项目</b>与 <b>N 层 112 条期刊动态</b>（其中 16 条命中方向）。</p><p>检索窗口的新增量与筛选口径见 08e 覆盖说明。G/N 两层<b>不是同行评议文献</b>，已与主榜论文严格分层标注，不得作为结论引用。</p></div>
+<ol class="takeaways">
+</ol>
+<div class="coverage"><h3 class="cov-title">12 方向覆盖表</h3>
+<p class="cov-note">本期为<b>T04 第二轮</b>（视角：知道靶标之后能做什么）。第一轮（2026-11-13）讲效应子如何抑制免疫，本轮问「靶标鉴定出来之后能拿它做什么」。从 T04 现有 <b>25 篇</b>池中语义筛出 <b>11 篇</b>，另新增今日两篇（AvrRvi6、effectorVAR）。常规 7 天窗口新增 <b>42 篇</b>，效应子相关 <b>4 篇</b>（其中 2 篇出卡）。4 张卡片真实首发日：<b>Verticillium dahliae CAP-c <b>2026-11-05</b>、The Cytosolic Iron-Sulfur  <b>2026-10-21</b>、Molecular basis of AvrRvi6 <b>2026-11-30</b>、effectorVAR: a pipeline fo <b>2026-12-02</b></b>（均经 EPMC 回查确认）。<b>本期起延期记录已保留 abstract 字段</b>（此前为空，导致 theme_index --pool all 无法利用）。</p>
+<p class="cov-group">核心方向</p>
+<div class="cov-row zero" data-dir="d1"><span class="dirdot"></span><span class="cov-dir">抗病（抗性）基因定位与克隆</span><span class="cov-n">0</span><span class="cov-refs">本日无命中</span></div>
+<div class="cov-row zero" data-dir="d2"><span class="dirdot"></span><span class="cov-dir">GWAS / 关联分析</span><span class="cov-n">0</span><span class="cov-refs">本日无命中</span></div>
+<div class="cov-row zero" data-dir="d3"><span class="dirdot"></span><span class="cov-dir">泛基因组</span><span class="cov-n">0</span><span class="cov-refs">本日无命中</span></div>
+<div class="cov-row" data-dir="d4"><span class="dirdot"></span><span class="cov-dir">水稻与作物抗病基因</span><span class="cov-n">2</span><span class="cov-refs"><a href="#p1">#p1</a><a href="#p2">#p2</a></span></div>
+<div class="cov-row zero" data-dir="d5"><span class="dirdot"></span><span class="cov-dir">NLR 与植物免疫受体</span><span class="cov-n">0</span><span class="cov-refs">仅延伸阅读命中（E1）</span></div>
+<p class="cov-group">专项追踪</p>
+<div class="cov-row zero" data-dir="t1"><span class="dirdot"></span><span class="cov-dir">作物抗病基因克隆与挖掘</span><span class="cov-n">0</span><span class="cov-refs">本日无命中</span></div>
+<div class="cov-row zero" data-dir="t2"><span class="dirdot"></span><span class="cov-dir">群体水平泛基因组</span><span class="cov-n">0</span><span class="cov-refs">本日无命中</span></div>
+<div class="cov-row zero" data-dir="t3"><span class="dirdot"></span><span class="cov-dir">大规模 GWAS 分析</span><span class="cov-n">0</span><span class="cov-refs">本日无命中</span></div>
+<div class="cov-row zero" data-dir="t4"><span class="dirdot"></span><span class="cov-dir">人工智能 / 大语言模型在植物基因组与遗传学中的应用</span><span class="cov-n">0</span><span class="cov-refs">本日无命中</span></div>
+<div class="cov-row zero" data-dir="t5"><span class="dirdot"></span><span class="cov-dir">植物蛋白结构预测（AlphaFold3 等）与蛋白结构设计改造</span><span class="cov-n">0</span><span class="cov-refs">本日无命中</span></div>
+<div class="cov-row zero" data-dir="t6"><span class="dirdot"></span><span class="cov-dir">植物免疫机制与 NLR-ID 演化进化</span><span class="cov-n">0</span><span class="cov-refs">本日无命中</span></div>
+<div class="cov-row zero" data-dir="t7"><span class="dirdot"></span><span class="cov-dir">植物免疫 Decoy 诱饵蛋白研究</span><span class="cov-n">0</span><span class="cov-refs">仅延伸阅读命中（E1）</span></div>
+</div>
+<div class="table-wrap"><table class="glance"><caption>速览表 · 一行一篇</caption>
+<thead><tr><th>#</th><th>方向</th><th>论文</th><th>期刊</th><th>日期</th></tr></thead><tbody>
+<tr><td class="g-n">01</td><td class="g-d">d4</td><td class="g-t"><a href="#p1">大丽轮枝菌含 CAP 结构域的效应子劫持 SnRK1 复合体 β 亚基以抑制植物免疫</a></td><td class="g-j">Plant physiology</td><td class="g-dt">2026-11-05</td></tr>
+<tr><td class="g-n">02</td><td class="g-d">d4</td><td class="g-t"><a href="#p2">胞质铁硫簇组装靶向复合体被稻瘟菌效应子 AvrPi9 劫持以抑制水稻抗性</a></td><td class="g-j">Plant biotechnology journal</td><td class="g-dt">2026-10-21</td></tr>
+</tbody></table></div>
+</section>
+<section class="section" id="theme">
+<div class="section-head"><span class="sh-k">05</span><h2>主题综述 · 效应子靶标：知道之后能做什么（第二轮）</h2><span class="sh-count">T04</span></div>
+<div class="theme-intro"><p>T04 第一轮（2026-11-13）讲的是<b>效应子如何抑制免疫</b>——靶标类型、ZAR1 的识别冗余、AvrPi9 劫持 CIA、XopY 破坏 MAPKKK24。本轮<b>换视角</b>：<b>既然靶标已经鉴定出来，接下来能拿它做什么？</b>诊断？改造？监测？还是都不能做？</p><p>本期从 T04 现有 <b>25 篇</b>池中语义筛选出 <b>11 篇</b>，并新增今日两篇（AvrRvi6 识别与逃逸、effectorVAR 流水线）。按<b>靶标的共性 → 定位决定功能 → 识别界面解析 → 干预方向不确定 → 监测工具</b>组织。</p><p>本轮的核心判断：<b>靶标鉴定只是起点。真正决定能不能用的，是「这个靶标被抑制时该往哪个方向改」——而本期两篇论文恰好给出了方向完全相反的两个案例。</b></p></div>
+<h3 class="theme-h3">一、靶标的共性：被劫持的多是「核心管家节点」，不是免疫专有蛋白</h3>
+<p>把本轮与第一轮的案例排在一起，会发现一个很一致的规律：<b>效应子的靶标大多不是免疫系统专有的蛋白，而是细胞的核心管家机器</b>。</p><ul><li><b>能量代谢中枢</b>：棉花 <b>GhSnRK1β1</b>——<b>SnRK1 复合体</b>的 β 亚基（<i>Plant Physiology</i>，同行评议，<b>2026-11-05</b>）；</li><li><b>铁硫簇组装</b>：水稻 <b>CIA 靶向复合体</b>的核心亚基 <b>OsAE7</b>（<i>Plant Biotechnology Journal</i>，同行评议，<b>2026-10-21</b>）；</li><li><b>染色质调控</b>：<b>LHP1</b>（预印本，<b>2026-09-22</b>，第一轮已讨论）；</li><li><b>囊泡运输</b>：Rab GAP <b>TOPGAP</b>（预印本，<b>2026-10-07</b>，第一轮已讨论）。</li></ul><p><b>这个规律有两层含义</b>：</p><p><b>① 免疫不是一套独立系统，而是「借用」管家机器。</b>这解释了为什么病原只要干扰细胞的基本运转，就能顺带削弱免疫——它不需要专门的「免疫抑制蛋白」。</p><p><b>② 但这同时意味着，改造这些靶标的代价很高。</b>SnRK1 是能量感受器、CIA 负责真核核心过程、LHP1 管染色质、TOPGAP 管运输——<b>这些基因的组成型改动很可能影响生长，甚至致死</b>。换句话说：<b>靶标越「核心」，越难直接改造</b>。</p><p><b>一个更巧的靶标类型</b>：稻瘟菌会<b>「征用」植物自身的肽信号</b>——水稻免疫激活肽 <b>OsRALF7</b> 被稻瘟菌用作<b>附着胞形成的位置线索</b>（预印本，<b>2026-10-01</b>）：合成的 OsRALF7 肽在水稻细胞中诱导防御，<b>同一个肽在稻瘟菌中却诱导附着胞形成</b>（依赖 <b>cAMP/PKA 与 Pmk1 MAPK</b> 通路及疏水表面）；<b><i>Osralf7</i> 敲除植株上形成更少的附着胞</b>，且附着胞相对于相邻表皮细胞边界的定位发生改变。<b>这类「被征用的宿主信号」是最难防的靶标——因为植物自己就需要它。</b></p>
+<h3 class="theme-h3">二、定位是共同战场：两个「同一蛋白两种角色」的案例</h3>
+<p>本轮最有价值的一组对照，是<b>亚细胞定位同时决定功能与脆弱性</b>。</p><p><b>案例 A：SnRK1β1 的双向功能，被病原用来「赶出核」。</b>棉花 <b>GhSnRK1β1</b> 的工作显示：<b>沉默它显著增加对<i>V. dahliae</i> 的敏感性</b>（说明它是防御的正向组分）；机制上 <b>VdCAP1 破坏 SnRK1β1 与 SnRK1 复合体核心 α 亚基的互作，并减少 GhSnRK1β1 的核积累</b>。而关键发现是——<b>GhSnRK1β1 依据其亚细胞定位表现出相反作用：核内的 GhSnRK1β1 促进 flg22 触发的 ROS 积累，而胞质中的 GhSnRK1β1 抑制 ROS 积累</b>。VdCAP1 共表达还促进 GhSnRK1β1 介导的 ROS 清除；另一个分泌蛋白 <b>VdCAP3</b> 同样结合 GhSnRK1β1 并限制其核积累。</p><p><b>解读</b>：病原不需要「降解」这个蛋白，<b>只需要把它从核里挪出去</b>——同一个蛋白在胞质里就变成了 ROS 的抑制者。<b>这是一种极经济的攻击方式。</b></p><p><b>案例 B：AvrRvi6 的逃逸变体，靠改变定位逃过识别。</b>苹果黑星病菌（<i>Venturia inaequalis</i>）的 <b>AvrRvi6</b> 是<b>首个被描述的质外体 MAX 类效应子</b>，由受体样蛋白 <b>Rvi6</b> 识别（预印本，<b>2026-11-30</b>）。研究发现 <b>天然 AvrRvi6 变体中的强毒变体表现出改变的亚细胞定位</b>，作者据此提出<b>部分强毒等位基因通过改变蛋白运输（altered protein trafficking）来逃避免疫监视</b>。</p><p><b>两个案例合起来给出一个方法学建议</b>：<b>做效应子功能研究时，定位必须作为常规指标</b>——它既能解释「为什么蛋白量没变但表型变了」，也能预测「病原会往哪个方向逃逸」。</p>
+<h3 class="theme-h3">三、解析识别界面之后，可以开始预测逃逸风险</h3>
+<p>AvrRvi6 的工作在识别机制上做得相当完整，而它的方法学价值在于<b>把「识别」变成了可定位的界面</b>。</p><p>要点：</p><ul><li><b>Rvi6 介导的 HR 需要受体样激酶共受体 SOBIR1 与 BAK1</b>——也就是说识别不是单个受体完成的；</li><li>蛋白复合体结构建模鉴定出 <b>AvrRvi6 与 Rvi6 之间一个「多价胞外界面」，涉及多个接触面</b>；</li><li><b>酵母双杂交支持两者结合</b>；</li><li><b>对预测界面残基做互易突变，会削弱或废除 Rvi6 介导的识别</b>——这是「这些残基真的参与识别」的功能证据，而不只是建模推测。</li></ul><p><b>这套做法的可迁移价值很高</b>：一旦你定位了识别界面，就可以反过来<b>扫描病原群体中该界面的变异</b>，判断哪些变体会逃逸。<b>这比等田间抗性失效再回头研究要主动得多。</b></p><p><b>但要记住本文揭示的复杂之处</b>：强毒变体的逃逸不是通过破坏界面结合实现的，而是<b>通过改变定位</b>。也就是说——<b>界面突变扫描会漏掉「定位型逃逸」</b>，必须同时监测效应子的定位行为。</p>
+<h3 class="theme-h3">四、干预方向不确定：病原会「抑制正向因子」也会「增强负向因子」</h3>
+<p>这是本轮<b>最实用的一个发现</b>，因为它直接决定「知道靶标后该往哪个方向改」。</p><p><b>方向一：抑制正向因子。</b>SnRK1β1 沉默后更感病 → 它是正向防御组分 → 病原通过<b>减少其核定位</b>来削弱防御。<b>对应的干预方向是「增强」。</b></p><p><b>方向二：增强负向因子。</b>稻瘟菌效应子 <b>AvrPi9</b> 的案例（<i>Plant Biotechnology Journal</i>，同行评议，<b>2026-10-21</b>）恰好相反：AvrPi9 <b>物理互作并稳定 OsAE7</b>，而 <b>OsAE7 促进铁硫蛋白成熟（包括乌头酸酶 OsACO1），并与 OsCIA1、载体蛋白 OsNAR1 协作&lt;u&gt;负向&lt;/u&gt;调控稻瘟病抗性</b>。外源表达 AvrPi9 <b>增强 CIA 复合体活性与 OsACO1 成熟</b>。</p><p><b>决定性的一步</b>：<b>敲除 OsACO1 会提高亚铁水平、触发 ROS 爆发、激活病程相关基因转录，从而增强水稻对稻瘟病的抗性</b>。所以这里<b>病原做的是「把负向因子推得更强」</b>，<b>对应的干预方向是「削弱」</b>。</p><p><b>把两个案例并列，得到一条方法论</b>：<b>靶标方向不能靠直觉判断，必须用遗传学实验测出来</b>——「沉默/敲除该靶标 → 更抗还是更感」这一步不可省，因为<b>它决定了你是要做过表达还是做敲除</b>。而且这一步的结论常常反直觉：本文里<b>敲掉一个「核心管家通路」的酶反而增强了抗性</b>。</p><p><b>另一个复杂之处</b>：OsAE7 与 OsCIA1、OsNAR1 是<b>协作</b>关系，所以改动 OsAE7 可能连带影响整个复合体——<b>「敲除单基因」在这里未必等于「削弱该功能」</b>。</p>
+<h3 class="theme-h3">五、监测层：效应子多样性可以被系统追踪了</h3>
+<p>本轮新增了一个工具，正好补上「监测」这个环节。</p><p><b>effectorVAR</b>（预印本，<b>2026-12-02</b>）是一个<b>全自动的计算流水线</b>，用于研究真菌植物病原基因组中<b>效应子基因的多样性与演化</b>。它的设计出发点是<b>「短读长测序数据已广泛可得」这个巨大的机会</b>。功能覆盖：</p><ul><li>数据获取、基因组组装、<b>蛋白异构体鉴定</b>与主要序列变化分析；</li><li>既可产出草图组装，也可<b>接受已有组装作为混合输入</b>；对组装做<b>连续性与完整性评估</b>；</li><li>对每个查询序列，提取并对齐命中序列，<b>可选恢复编码序列</b>，并<b>评估开放阅读框的完整性</b>；</li><li>通过<b>比对读长深度</b>确认效应子的<b>存在或缺失</b>；做 <b>BUSCO 完整性分析</b>；对效应子邻近区域做<b>转座子注释</b>；</li><li>针对<b>旁系同源序列</b>的干扰，可提供已知旁系同源序列作为对照查询，<b>命中序列若更匹配旁系同源则从下游分析中排除</b>；</li><li>输出多种格式：效应子异构体汇总表、序列比对、系统发育树、<b>基因截短分析</b>等。</li></ul><p><b>它的实用价值在于把「效应子监测」从个案变成流程</b>。回想本系列 T12 主题的教训——Fola 的突破型既可以是「丢失型」（无毒基因缺失）也可以是「获得型」（嵌合效应子库），<b>而只做已知无毒基因 PCR 会漏掉获得型</b>。effectorVAR 这类工具做的正是<b>全效应子库层面的存在/缺失/截短/演化追踪</b>，正好补上这个缺口。</p><p><b>注意</b>：这是预印本，流水线尚未经同行评审与独立验证，实际使用前应先用自己的数据做一致性检验。</p>
+<h3 class="theme-h3">六、共识、分歧、空白与可操作含义</h3>
+<p><b>共识</b></p><ul><li><b>被劫持的靶标多为核心管家节点</b>（能量、铁硫簇、染色质、运输），不是免疫专有蛋白；</li><li><b>亚细胞定位同时是功能开关与攻击面</b>：SnRK1β1 核内促 ROS、胞质抑 ROS；AvrRvi6 强毒变体靠改定位逃逸；</li><li><b>效应子干预的方向可以是双向的</b>：既抑制正向因子（SnRK1β1），也增强负向因子（OsAE7/OsACO1）；</li><li><b>识别界面可以被定位并做功能验证</b>（互易突变），从而支持逃逸风险预测。</li></ul><p><b>分歧与未定</b></p><ul><li><b>「核心管家节点」是否普遍</b>：本轮案例一致，但存在明显的<b>发表偏倚</b>——研究「核心通路被劫持」的故事更容易发表，而靶向免疫专有蛋白的工作可能被低估；</li><li><b>定位型逃逸的普遍性</b>：AvrRvi6 是一个明确案例，其他效应子是否也这样逃逸，未知；</li><li><b>OsACO1 敲除增抗的机制链条</b>：亚铁升高 → ROS 爆发 → PR 基因，中间环节未完全确定。</li></ul><p><b>空白（本轮确认缺的）</b></p><ul><li><b>靶标方向的系统图谱</b>缺失：没有一个数据库标注「该靶标被抑制后抗性升还是降」；</li><li><b>「核心管家靶标」的安全改造窗口</b>几乎无人研究（怎样改而不伤生长）；</li><li><b>定位型逃逸的检测方法</b>未标准化；</li><li><b>effectorVAR 这类流水线的田间可用性</b>未经检验（需要田间分离物的高质量数据）。</li></ul><p><b>对你（作物抗病基因研究）的可操作含义</b></p><ul><li><b>拿到一个靶标，第一步不是改造，而是定方向</b>：先做「沉默/敲除 → 抗性升还是降」的遗传学实验，<b>结果决定你后续做增强还是削弱</b>。本期就有「敲除反而更抗」的反直觉案例（OsACO1）。</li><li><b>把亚细胞定位列为效应子研究的常规指标</b>：它既能解释「表达量不变但表型变」，也是病原逃逸的常见路径（AvrRvi6）。</li><li><b>警惕「核心管家靶标」的改造代价</b>：SnRK1、CIA、LHP1、TOPGAP 都是生长必需，组成型改动风险高 → <b>优先考虑「加装监视」而非「改造靶标」</b>（即 guard/decoy 策略）。</li><li><b>定位识别界面后立刻扫群体变异</b>：用互易突变验证过的界面残基去扫描病原群体，可以提前预判逃逸风险；但<b>同时要监测定位</b>，否则会漏掉定位型逃逸。</li><li><b>用流程化工具做效应子监测</b>：effectorVAR 这类流水线能同时看存在/缺失/截短/演化，比单基因 PCR 全面得多；但预印本工具先做一致性验证。</li><li><b>注意复合体协作</b>：OsAE7 与 OsCIA1、OsNAR1 协同工作，敲除单基因未必等于削弱整个功能——<b>验证时要把复合体成员一起测</b>。</li></ul>
+</section>
+<section class="section" id="d4" data-dir="d4">
+<div class="section-head"><span class="sh-k">d4</span><h2>水稻与作物抗病基因</h2><span class="sh-count">2 篇</span></div>
+<article class="paper" data-dir="d4" data-tags="d4" id="p1"><div class="paper-head"><div class="paper-top"><span class="paper-idx">01</span><span class="paper-kind">研究论文 · Plant Physiology · 把「正向因子」赶出核就足以削弱免疫</span></div><h3>大丽轮枝菌含 CAP 结构域的效应子劫持 SnRK1 复合体 β 亚基以抑制植物免疫</h3><p class="orig"><span class="zh">英文原题</span>Verticillium dahliae CAP-containing effectors hijack the β-subunit of the SnRK1 complex to suppress plant immunity.</p><p class="src"><span class="journal">Plant physiology</span><time datetime="2026-11-05">2026-11-05</time><span class="tier">B 层 · 专业期刊</span><a href="https://doi.org/10.1093/plphys/kiag825">10.1093/plphys/kiag825</a></p><div class="dirchips"><span class="chip" data-c="d4"><span class="chip-dot"></span>d4 · 水稻与作物抗病基因</span></div><p class="authors"><span class="lbl">作者</span>Jun Wang（第一作者） 等 9 人；通讯作者：<b>Dandan Zhang</b>。<br>主要单位：State Key Laboratory for Biology of Plant Diseases and Insect Pests, Institute of Plant Protection, Chinese Academy of Agricultural Sciences , Beijing 100193 ,</p></div><div class="bios"><div class="bio"><div class="bio-role">第一作者</div><p class="bio-name">Jun Wang</p><p class="bio-unit">State Key Laboratory for Biology of Plant Diseases and Insect Pests, Institute of Plant Protection, Chinese Academy of Agricultural Sciences , Beijing 100193 ,</p><p class="bio-dir"><span>主要研究方向</span>（<b>由发表记录归纳，非作者自述</b>）论文主题集中在：Plant-Microbe Interactions and Immunity、Plant Disease Resistance and Genetics、Plant pathogens and resistance mechanisms、Hygrothermal properties of building materials；高频关键词：Verticillium dahliae、Verticillium wilt、plant immunity suppression、cotton；OpenAlex 收录其论文 3 篇</p></div><div class="bio"><div class="bio-role">通讯作者（推断）</div><p class="bio-name">Dandan Zhang</p><p class="bio-unit">State Key Laboratory for Biology of Plant Diseases and Insect Pests, Institute of Plant Protection, Chinese Academy of Agricultural Sciences, Beijing 100193, China.; Western Agricultural Research Center, Chinese Academy of Agricultural Sciences, Changji 831100, China.</p><p class="bio-dir"><span>主要研究方向</span>（<b>由发表记录归纳，非作者自述</b>）论文主题集中在：Plant-Microbe Interactions and Immunity、Plant Disease Resistance and Genetics、Plant Pathogens and Fungal Diseases、Insect Resistance and Genetics；高频关键词：Verticillium dahliae、cotton、Spodoptera frugiperda、Gossypium hirsutum；OpenAlex 收录其论文 123 篇</p></div></div><section class="abstract"><div class="abs-head">摘要 · 逐句中英对照</div><div class="pair"><p class="s-en" lang="en">The soil-borne fungus Verticillium dahliae causes Verticillium wilt, a devastating disease threatening global cotton production.</p><p class="s-zh"><b>土传真菌大丽轮枝菌（<i>Verticillium dahliae</i>）</b>引起<b>黄萎病</b>，是一种威胁全球棉花生产的毁灭性病害。</p></div><div class="pair"><p class="s-en" lang="en">Like many pathogens, V. dahliae delivers effectors into plant cells to facilitate infection.</p><p class="s-zh">与许多病原一样，<i>V. dahliae</i> <b>向植物细胞递送效应子</b>以促进侵染。</p></div><div class="pair"><p class="s-en" lang="en">The CAP (Cysteine-rich secretory protein, Antigen 5 and Pathogenesis-related protein 1) superfamily represents a typical group of secretory proteins that function as virulence factors and modulate plant immunity.</p><p class="s-zh"><b>CAP（富含半胱氨酸分泌蛋白、抗原 5 与病程相关蛋白 1）超家族</b>是一类典型的分泌蛋白，作为<b>毒力因子</b>发挥功能并调控植物免疫。</p></div><div class="pair"><p class="s-en" lang="en">Although V. dahliae utilizes CAP proteins to disrupt plant immune responses, the underlying mechanisms remain unclear.</p><p class="s-zh">尽管 <i>V. dahliae</i> 利用 CAP 蛋白破坏植物免疫响应，其背后机制此前不清楚。</p></div><div class="pair"><p class="s-en" lang="en">In this study, we initially screened the targets of VdCAP1 in cotton and demonstrated that it interacts with the β-subunit of SnRK1 complex both in vivo and in vitro.</p><p class="s-zh">本研究先在棉花中筛选 <b>VdCAP1</b> 的靶标，并证明它在<b>体内与体外都与 SnRK1 复合体的 β 亚基互作</b>。</p></div><div class="pair"><p class="s-en" lang="en">Silencing GhSnRK1β1 significantly enhanced susceptibility to V. dahliae infection, indicating its positive role in cotton defense against the pathogen.</p><p class="s-zh"><b>沉默 GhSnRK1β1 显著增强了对 <i>V. dahliae</i> 侵染的敏感性</b>，表明它在棉花防御该病原中起<b>正向作用</b>。</p></div><div class="pair"><p class="s-en" lang="en">Further investigation revealed that VdCAP1 disrupts the interaction between SnRK1β1 and the core α-subunit of the SnRK1 complex and reduces the nuclear accumulation of GhSnRK1β1.</p><p class="s-zh">进一步研究显示，<b>VdCAP1 破坏 SnRK1β1 与 SnRK1 复合体核心 α 亚基之间的互作</b>，并<b>减少 GhSnRK1β1 的核内积累</b>。</p></div><div class="pair"><p class="s-en" lang="en">Notably, GhSnRK1β1 exhibits opposing roles depending on its subcellular localization.</p><p class="s-zh">值得注意的是，<b>GhSnRK1β1 依据其亚细胞定位表现出相反的作用</b>。</p></div><div class="pair"><p class="s-en" lang="en">Nuclear-localized GhSnRK1β1 promotes flg22-triggered ROS accumulation, whereas cytoplasmic-localized GhSnRK1β1 suppresses ROS accumulation.</p><p class="s-zh"><b>核定位的 GhSnRK1β1 促进 flg22 触发的 ROS 积累</b>，而<b>胞质定位的 GhSnRK1β1 抑制 ROS 积累</b>。</p></div><div class="pair"><p class="s-en" lang="en">Furthermore, co-expression of VdCAP1 also promotes GhSnRK1β1-mediated ROS scavenging.</p><p class="s-zh">此外，<b>VdCAP1 的共表达也促进 GhSnRK1β1 介导的 ROS 清除</b>。</p></div><div class="pair"><p class="s-en" lang="en">Another secretory protein, VdCAP3, which functions as a plant immunity suppressor, interacts with GhSnRK1β1 and similarly restricts its nuclear accumulation to suppress plant immunity.</p><p class="s-zh">另一个分泌蛋白 <b>VdCAP3</b>——作为植物免疫抑制因子发挥功能——同样<b>与 GhSnRK1β1 互作并限制其核积累</b>，从而抑制植物免疫。</p></div><div class="pair"><p class="s-en" lang="en">Collectively, these findings indicated that VdCAP1/3 suppresses plant immunity by targeting SnRK1β1, thereby increasing V. dahliae pathogenicity.</p><p class="s-zh">综上，这些发现表明 <b>VdCAP1/3 通过靶向 SnRK1β1 抑制植物免疫</b>，从而增强 <i>V. dahliae</i> 的致病性。</p></div></section><div class="prompts"><section class="prompt"><h4><span class="pk">Prompt 1</span>文献核心概括</h4><p>研究主题是<strong>病原效应子如何削弱植物免疫</strong>。核心问题：大丽轮枝菌用 CAP 类分泌蛋白破坏植物免疫，但<b>机制不明</b>。作者在棉花里筛出靶标——SnRK1 复合体的 β 亚基。</p></section><section class="prompt"><h4><span class="pk">Prompt 2</span>研究背景与重要性</h4><p>这篇（d4/t7）是本期<b>最精彩的机制</b>，因为它展示了一种极经济的攻击方式：<b>不降解蛋白，只把它从核里挪出去</b>。逻辑链：① <b>沉默 GhSnRK1β1 → 更感病</b>（说明是正向防御因子）；② <b>VdCAP1 破坏 SnRK1β1 与 α 亚基的互作，减少其核积累</b>；③ <b>关键</b>——GhSnRK1β1 有<b>双向功能</b>：<b>核内促 ROS、胞质抑 ROS</b>。所以把它从核赶到胞质，蛋白量没变但功能整个反转了。VdCAP3 用同样手法。</p></section><section class="prompt"><h4><span class="pk">Prompt 3</span>文献主要贡献</h4><ul><li>效应子：<b>VdCAP1 / VdCAP3</b>（CAP 超家族分泌蛋白）；</li><li>靶标：<b>GhSnRK1β1</b>（SnRK1 复合体 β 亚基）；</li><li>方向验证：<b>沉默 GhSnRK1β1 → 显著更感病</b>（正向防御组分）；</li><li>机制：<b>破坏 SnRK1β1–α 亚基互作</b> + <b>减少核积累</b> + 促进 ROS 清除；</li><li><b>双向功能</b>：<b>核内</b> SnRK1β1 <b>促</b> flg22-ROS；<b>胞质</b> SnRK1β1 <b>抑</b> ROS。</li></ul></section><section class="prompt"><h4><span class="pk">Prompt 16</span>文献优点与亮点</h4><ul><li><strong>「只改定位不改量」是一种经济攻击</strong>：比降解蛋白成本低得多。</li><li><strong>同一蛋白双向功能</strong>：定位既是功能开关，也是攻击面。</li><li><strong>两个效应子用同一手法</strong>（VdCAP1 与 VdCAP3），说明这是该病原的保守策略。</li><li><strong>靶标是核心管家节点</strong>（能量感受器），改造代价高。</li><li>局限：棉花–黄萎病体系；<b>SnRK1β1 的定位调控机制本身（谁负责入核）未确定</b>。</li></ul></section></div><div class="readnote"><b>可借鉴点：</b>三个可带走点：① <b>效应子可以不改变蛋白量而只改变它的位置</b>——本文里 SnRK1β1 被赶出核后从「促 ROS」变成「抑 ROS」，<b>所以你的效应子研究必须测定位，不能只测表达量或蛋白丰度</b>；② <b>同一个蛋白在不同区室可以有相反功能</b>，这提示你做功能实验时要考虑「你测的是哪个池」；③ <b>靶标方向要先测</b>：沉默后更感病 → 正向因子 → 干预方向是增强。同行评议文献（Plant Physiology）。</div></article>
+<article class="paper" data-dir="d4" data-tags="d4" id="p2"><div class="paper-head"><div class="paper-top"><span class="paper-idx">02</span><span class="paper-kind">研究论文 · Plant Biotechnology Journal · 病原「增强负向因子」，且敲除反增抗</span></div><h3>胞质铁硫簇组装靶向复合体被稻瘟菌效应子 AvrPi9 劫持以抑制水稻抗性</h3><p class="orig"><span class="zh">英文原题</span>The Cytosolic Iron-Sulfur Cluster Assembly Targeting Complex Is Hijacked by Magnaporthe Effector AvrPi9 to Suppress Rice Resistance.</p><p class="src"><span class="journal">Plant biotechnology journal</span><time datetime="2026-10-21">2026-10-21</time><span class="tier">B 层 · 专业期刊</span><a href="https://doi.org/10.1111/pbi.70773">10.1111/pbi.70773</a></p><div class="dirchips"><span class="chip" data-c="d4"><span class="chip-dot"></span>d4 · 水稻与作物抗病基因</span></div><p class="authors"><span class="lbl">作者</span>Huanbin Shi（第一作者） 等 11 人；通讯作者：<b>Yanjun Kou</b>。<br>主要单位：State Key Laboratory of Rice Biology and Breeding China National Rice Research Institute  Hangzhou China</p></div><div class="bios"><div class="bio"><div class="bio-role warn">第一作者</div><p class="bio-name">Huanbin Shi</p><p class="bio-unit">State Key Laboratory of Rice Biology and Breeding China National Rice Research Institute  Hangzhou China</p></div><div class="bio"><div class="bio-role">通讯作者（推断）</div><p class="bio-name">Yanjun Kou</p><p class="bio-unit">State Key Laboratory of Rice Biology and Breeding, China National Rice Research Institute, Hangzhou, China.</p><p class="bio-dir"><span>主要研究方向</span>（<b>由发表记录归纳，非作者自述</b>）论文主题集中在：Plant Disease Resistance and Genetics、Plant-Microbe Interactions and Immunity、Fungal and yeast genetics research、Plant Pathogens and Fungal Diseases；高频关键词：Magnaporthe oryzae、rice blast、rice、Ustilaginoidea virens；OpenAlex 收录其论文 68 篇</p></div></div><section class="abstract"><div class="abs-head">摘要 · 逐句中英对照</div><div class="pair"><p class="s-en" lang="en">The cytosolic iron-sulfur (Fe-S) cluster assembly (CIA) targeting complex mediates the maturation of cytosolic and nuclear Fe-S proteins and governs core eukaryotic cellular processes.</p><p class="s-zh"><b>胞质铁硫（Fe-S）簇组装（CIA）靶向复合体</b>介导胞质与核内 Fe-S 蛋白的成熟，并支配<b>真核细胞的核心过程</b>。</p></div><div class="pair"><p class="s-en" lang="en">However, whether this complex contributes to plant disease resistance remains unclear.</p><p class="s-zh">然而，该复合体是否参与<b>植物抗病性</b>此前不清楚。</p></div><div class="pair"><p class="s-en" lang="en">Here, we show that the Magnaporthe oryzae avirulence effector AvrPi9 targets the host CIA targeting complex to suppress rice blast resistance.</p><p class="s-zh">本文表明，<b>稻瘟菌（<i>Magnaporthe oryzae</i>）无毒效应子 AvrPi9</b> <b>靶向寄主的 CIA 靶向复合体</b>以抑制水稻稻瘟病抗性。</p></div><div class="pair"><p class="s-en" lang="en">AvrPi9 physically interacts with and stabilizes OsAE7, a core subunit of the CIA targeting complex.</p><p class="s-zh"><b>AvrPi9 与 OsAE7 物理互作并使其稳定</b>——OsAE7 是 CIA 靶向复合体的核心亚基。</p></div><div class="pair"><p class="s-en" lang="en">Using biochemical and genetic approaches, we demonstrate that OsAE7 facilitates Fe-S protein maturation, including the Fe-S protein aconitase OsACO1, and negatively regulates blast resistance in cooperation with another CIA targeting complex subunit, OsCIA1, and the carrier protein OsNAR1 in rice.</p><p class="s-zh">用生化与遗传学方法，我们证明 <b>OsAE7 促进 Fe-S 蛋白成熟（包括 Fe-S 蛋白乌头酸酶 OsACO1）</b>，并与 CIA 靶向复合体的另一个亚基 <b>OsCIA1</b> 及载体蛋白 <b>OsNAR1</b> 协作，<b>负向调控</b>水稻稻瘟病抗性。</p></div><div class="pair"><p class="s-en" lang="en">Furthermore, ectopic expression of AvrPi9 enhances the activity of the CIA complex and the maturation of OsACO1.</p><p class="s-zh">此外，<b>AvrPi9 的外源表达增强了 CIA 复合体的活性与 OsACO1 的成熟</b>。</p></div><div class="pair"><p class="s-en" lang="en">Knockout of OsACO1 elevates ferrous iron levels, triggers a reactive oxygen species (ROS) burst, and activates pathogenesis-related gene transcription, thereby strengthening rice resistance to blast.</p><p class="s-zh"><b>敲除 OsACO1 会提高亚铁水平、触发 ROS 爆发、并激活病程相关基因转录，从而增强水稻对稻瘟病的抗性</b>。</p></div><div class="pair"><p class="s-en" lang="en">Our findings reveal a critical role of the CIA targeting complex in plant disease resistance and uncover a novel virulence strategy whereby AvrPi9 hijacks the host CIA pathway to dampen basal resistance and promote infection.</p><p class="s-zh">我们的发现揭示了 CIA 靶向复合体在植物抗病性中的关键作用，并揭示了一种<b>新的毒力策略</b>——<b>AvrPi9 劫持寄主 CIA 通路以削弱基础抗性并促进侵染</b>。</p></div></section><div class="prompts"><section class="prompt"><h4><span class="pk">Prompt 1</span>文献核心概括</h4><p>研究主题是<strong>稻瘟菌效应子 AvrPi9 如何抑制水稻抗性</strong>。切入点很特别：CIA 靶向复合体是真核核心的<b>铁硫簇组装机器</b>，此前没人认为它参与抗病。作者证明 AvrPi9 专门攻击它。</p></section><section class="prompt"><h4><span class="pk">Prompt 2</span>研究背景与重要性</h4><p>这篇（d4/t7）在本轮的价值是它<b>代表了与 SnRK1β1 完全相反的一种操纵方向</b>：那边病原<b>抑制正向因子</b>，这里病原<b>增强负向因子</b>。机制链：<b>AvrPi9 结合并稳定 OsAE7</b>（CIA 复合体核心亚基）→ <b>促进 Fe-S 蛋白成熟（含乌头酸酶 OsACO1）</b>→ OsAE7 与 OsCIA1、OsNAR1 协作<b>负向调控抗性</b>。最有力的证据是<b>敲除 OsACO1 反而增抗</b>：亚铁升高 → ROS 爆发 → PR 基因激活。<b>这个「敲除反而更抗」的结果直接说明干预方向是「削弱」而不是「增强」。</b></p></section><section class="prompt"><h4><span class="pk">Prompt 3</span>文献主要贡献</h4><ul><li>效应子：<b>AvrPi9</b>（稻瘟菌无毒效应子）；靶标：<b>CIA 靶向复合体</b>；</li><li>直接结合对象：<b>OsAE7</b>（核心亚基）——AvrPi9 与它互作并<b>使其稳定</b>；</li><li>功能：OsAE7 促进 Fe-S 蛋白成熟（含<b>乌头酸酶 OsACO1</b>），与 <b>OsCIA1、OsNAR1</b> 协作<b>负向调控</b>抗性；</li><li>效应子作用：外源表达 AvrPi9 <b>增强 CIA 活性与 OsACO1 成熟</b>；</li><li><b>关键遗传学</b>：<b>敲除 OsACO1 → 亚铁升高 → ROS 爆发 → PR 基因激活 → 抗性增强</b>。</li></ul></section><section class="prompt"><h4><span class="pk">Prompt 16</span>文献优点与亮点</h4><ul><li><strong>病原也会「增强负向因子」</strong>：与抑制正向因子是不同的策略。</li><li><strong>「敲除反而增抗」是决定干预方向的关键证据</strong>，不能凭直觉判断。</li><li><strong>靶标是核心管家机器</strong>（铁硫簇组装），直接改造代价高。</li><li><strong>复合体协作</strong>：OsAE7 需与 OsCIA1、OsNAR1 共同作用，单基因改动可能不等于功能削弱。</li><li>局限：水稻–稻瘟病体系；<b>OsACO1 到 ROS 的中间环节未完全确定</b>。</li></ul></section></div><div class="readnote"><b>可借鉴点：</b>三个可带走点：① <b>病原的操纵方向是双向的</b>——既可能抑制正向因子（SnRK1β1），也可能增强负向因子（OsAE7/OsACO1）；② <b>「敲除该靶标是更抗还是更感」这一步不能省</b>，因为它决定你做增强还是削弱。本文里<b>敲掉一个核心管家通路的酶反而增强了抗性</b>，这完全反直觉；③ <b>注意复合体协作</b>：OsAE7 与 OsCIA1、OsNAR1 一起工作，<b>敲除单基因未必等于削弱整个功能</b>，验证时要把成员一起测。同行评议文献（Plant Biotechnology Journal）。</div></article>
+</section>
+<section class="section" id="top3">
+<div class="section-head"><span class="sh-k">06</span><h2>值得精读 Top 3</h2><span class="sh-count">3 篇</span></div>
+<ol class="rank">
+<li><span class="rk">1</span><div class="rb"><p class="rt">病原可以「抑制正向因子」，也可以「增强负向因子」——方向完全相反（两篇）</p><p class="rw">本轮<b>最实用</b>的一组对照，直接决定「知道靶标后该往哪个方向改」。<b>方向 A（抑制正向）</b>：棉花 GhSnRK1β1 沉默后<b>更感病</b>（正向防御组分），大丽轮枝菌效应子 VdCAP1 通过<b>破坏它与 α 亚基的互作、减少其核积累</b>来削弱防御。<b>方向 B（增强负向）</b>：稻瘟菌 AvrPi9 <b>结合并稳定 OsAE7</b>，而 OsAE7 促进 Fe-S 蛋白成熟（含乌头酸酶 OsACO1）并<b>负向调控</b>抗性；<b>敲除 OsACO1 反而增抗</b>（亚铁升高 → ROS 爆发 → PR 基因激活）。<b>结论：靶标方向必须用遗传学测出来，不能凭直觉——「敲除该靶标是更抗还是更感」这一步不能省。</b></p></div></li>
+<li><span class="rk">2</span><div class="rb"><p class="rt">「只改定位、不改量」是一种极经济的攻击方式（Plant Physiology）</p><p class="rw">GhSnRK1β1 的发现很有意思：<b>同一个蛋白依据亚细胞定位表现出相反作用</b>——<b>核内促进 flg22 触发的 ROS 积累，胞质中反而抑制 ROS 积累</b>。所以病原不需要降解它，<b>只要把它从核里挪出去，功能就整个反转了</b>，而且成本比降解蛋白低得多。这与今日 AvrRvi6 的逃逸机制形成呼应——<b>强毒变体也是通过「改变亚细胞定位」来逃避免疫识别的</b>。<b>实操含义：定位必须成为效应子研究的常规指标</b>，它既能解释「表达量没变但表型变了」，也可能预测病原会往哪个方向逃逸。</p></div></li>
+<li><span class="rk">3</span><div class="rb"><p class="rt">识别界面可以被定位并验证，但「定位型逃逸」会漏检（预印本）</p><p class="rw">AvrRvi6 是<b>首个被描述的质外体 MAX 类效应子</b>，由受体样蛋白 Rvi6 识别，而 Rvi6 介导的 HR <b>需要 SOBIR1 与 BAK1</b> 两个共受体。作者用结构建模找到 <b>AvrRvi6–Rvi6 的多价胞外界面（多接触面）</b>，并用<b>互易突变</b>证明这些界面残基真的参与识别（削弱或废除 HR）——不只是建模推测。<b>但关键警示</b>：强毒变体的逃逸<b>不是通过破坏结合</b>，而是<b>通过改变亚细胞定位</b>。<b>所以用界面残基去扫描群体变异会漏掉「定位型逃逸」，必须同时监测效应子的定位行为。</b></p></div></li>
+</ol></section>
+<section class="section" id="teams">
+<div class="section-head"><span class="sh-k">07</span><h2>建议跟踪的团队</h2><span class="sh-count">3 组</span></div>
+<div class="team"><h3>效应子靶标鉴定与干预方向（本期主题）</h3><p class="tu">见 Plant Physiology / Plant Biotechnology Journal 原文（本简报未核实作者单位）</p><p class="tw">本期覆盖两类靶标：<b>能量代谢中枢</b>（SnRK1β1）与<b>铁硫簇组装</b>（CIA/OsAE7），两者都是<b>核心管家节点</b>而非免疫专有蛋白。若你做<b>效应子靶标研究（t7/d4）</b>，这两类靶标的共同点是「越核心越难直接改造」。</p></div>
+<div class="team"><h3>效应子监测工具方向（本期主题）</h3><p class="tu">见预印本原文（本简报未核实作者单位）</p><p class="tw"><b>effectorVAR</b> 把效应子监测从个案变成流程：覆盖组装、异构体鉴定、ORF 完整性、读长深度确认存在/缺失、转座子注释、旁系同源排除，输出含系统发育树与截短分析。已在 <i>Zymoseptoria tritici</i>、<i>Magnaporthe oryzae</i>、<i>Puccinia graminis</i> 上验证。代码在 <b>github.com/crolllab/effectorVAR</b>（预印本，未经同行评审）。</p></div>
+<div class="team"><h3>本期为第二轮说明</h3><p class="tu">—</p><p class="tw">T04 第一轮（2026-11-13）讲效应子如何抑制免疫。本轮换视角问：<b>知道靶标之后能做什么</b>。从 T04 现有 <b>25 篇</b>池中语义筛出 <b>11 篇</b>，另新增今日两篇（AvrRvi6 识别与逃逸、effectorVAR）。4 张卡片真实首发日：SnRK1 <b>2026-11-05</b>、AvrPi9 <b>2026-10-21</b>、AvrRvi6 <b>2026-11-30</b>、effectorVAR <b>2026-12-02</b>（均经 EPMC 回查）。</p></div>
+</section>
+<section class="section" id="more">
+<div class="section-head"><span class="sh-k">08</span><h2>延伸阅读</h2><span class="sh-count">2 条</span></div>
+<p class="cov-note">以下为 <b>C 层预印本</b>，<b>未经同行评审</b>，不得与主榜论文同等看待；列出仅供快速跟进前沿动态。标有「相关性提示（较弱）」者与 12 个方向仅间接相关，优先级低。</p>
+<article class="paper ext" data-dir="d4" data-tags="d4 d5 t7" id="E1">
+<div class="paper-head"><div class="paper-top"><span class="paper-idx">E1</span><span class="paper-kind">C 层 · 预印本（未同行评审）</span></div>
+<h3>AvrRvi6 识别与逃逸 Rvi6 介导免疫的分子基础</h3>
+<p class="orig"><span class="zh">英文原题</span>Molecular basis of AvrRvi6 recognition and escape from  <i>Rvi6</i>  -mediated immunity</p>
+<p class="src"><span class="journal">预印本</span><time datetime="2026-11-30">2026-11-30</time><a href="https://doi.org/10.64898/2026.11.26.769449">10.64898/2026.11.26.769449</a></p>
+<div class="dirchips"><span class="chip" data-c="d4"><span class="chip-dot"></span>d4 · 水稻与作物抗病基因</span><span class="chip" data-c="d5"><span class="chip-dot"></span>d5 · NLR 与植物免疫受体</span><span class="chip" data-c="t7"><span class="chip-dot"></span>t7 · 植物免疫 Decoy 诱饵蛋白研究</span></div>
+<p class="authors"><span class="lbl">作者</span>Sirine Benmamar（第一作者） 等 4 人；通讯作者：<b>Maël Baudin</b>。<br>主要单位：Univ Angers, Institut Agro, INRAE, IRHS, SFR QUASAV, F-49000 Angers, France</p>
+</div>
+<section class="abstract"><div class="abs-head">摘要 · 逐句中英对照</div><div class="pair"><p class="s-en" lang="en">Apple scab, caused by the fungal pathogen Venturia inaequalis , is the major disease of apple orchards.</p><p class="s-zh"><b>苹果黑星病</b>由真菌病原 <i>Venturia inaequalis</i> 引起，是苹果园的主要病害。</p></div><div class="pair"><p class="s-en" lang="en">The receptor-like protein Rvi6 confers resistance against V inaequalis isolates carrying the cognate avirulence effector AvrRvi6 .</p><p class="s-zh"><b>受体样蛋白 Rvi6</b> 对携带同源无毒效应子 <b>AvrRvi6</b> 的 <i>V. inaequalis</i> 分离物赋予抗性。</p></div><div class="pair"><p class="s-en" lang="en">AvrRvi6 is the first apoplastic MAX effector described, providing a unique system to study extracellular recognition of this fungal effector family.</p><p class="s-zh"><b>AvrRvi6 是首个被描述的质外体 MAX 类效应子</b>，为研究该真菌效应子家族的<b>胞外识别</b>提供了独特体系。</p></div><div class="pair"><p class="s-en" lang="en">Here, using the heterologous system Nicotiana benthamiana, we investigated the molecular basis of AvrRvi6 recognition by Rvi6 using structural modeling, protein–protein interaction assays, amino acids substitutions, and live-cell imaging.</p><p class="s-zh">本文利用异源体系<b>本氏烟草</b>，通过<b>结构建模、蛋白–蛋白互作实验、氨基酸替换与活细胞成像</b>，研究了 Rvi6 识别 AvrRvi6 的分子基础。</p></div><div class="pair"><p class="s-en" lang="en">We show that Rvi6 -mediated hypersensitive response requires the receptor-like kinase co-receptors SOBIR1 and BAK1 .</p><p class="s-zh">我们表明 <b>Rvi6 介导的过敏性反应需要受体样激酶共受体 SOBIR1 与 BAK1</b>。</p></div><div class="pair"><p class="s-en" lang="en">Natural AvrRvi6 variants study revealed that virulent variants displayed an altered subcellular localization.</p><p class="s-zh"><b>天然 AvrRvi6 变体研究揭示，强毒变体表现出改变的亚细胞定位</b>。</p></div><div class="pair"><p class="s-en" lang="en">In addition, protein complex structural modeling identified a putative extracellular interface between AvrRvi6 and Rvi6 involving multiple contact surfaces.</p><p class="s-zh">此外，<b>蛋白复合体结构建模</b>鉴定出 AvrRvi6 与 Rvi6 之间一个<b>假定的胞外界面，涉及多个接触面</b>。</p></div><div class="pair"><p class="s-en" lang="en">Yeast two-hybrid assays supported their association while reciprocal mutagenesis of predicted interface residues impaired or abolished Rvi6-mediated recognition, providing functional support for their contribution to effector recognition.</p><p class="s-zh"><b>酵母双杂交</b>支持两者的结合；而对预测界面残基做<b>互易突变</b>会<b>削弱或废除 Rvi6 介导的识别</b>，为其在效应子识别中的贡献提供了<b>功能证据</b>。</p></div><div class="pair"><p class="s-en" lang="en">Together, our results support a model in which Rvi6 recognizes AvrRvi6 through a multivalent extracellular interface and suggest that some virulent alleles evade immune surveillance through altered protein trafficking.</p><p class="s-zh">综上，我们的结果支持这样一个模型：<b>Rvi6 通过多价胞外界面识别 AvrRvi6</b>；并提示<b>部分强毒等位基因通过改变蛋白运输来逃避免疫监视</b>。</p></div><div class="pair"><p class="s-en" lang="en">These findings provide mechanistic insight into the extracellular effector recognition and reveal how naturally occurring variation in a fungal MAX effector can modulate host immune recognition.</p><p class="s-zh">这些发现为<b>胞外效应子识别</b>提供了机制解释，并揭示了<b>真菌 MAX 效应子的天然变异如何调节寄主免疫识别</b>。</p></div></section>
+<div class="readnote"><b>为何延伸阅读：</b>命中 <b>d4/d5/t7</b>，正好回答本轮的核心问题「知道识别关系后能做什么」。三步价值：① <b>把识别变成可定位的界面</b>——建模找到 AvrRvi6–Rvi6 的<b>多价胞外界面</b>（多接触面），且<b>互易突变界面残基会削弱或废除识别</b>（不只是建模推测）；② <b>识别需要共受体</b>：Rvi6 介导的 HR <b>需要 SOBIR1 与 BAK1</b>；③ <b>最关键的发现</b>——<b>强毒变体的逃逸机制不是破坏结合，而是改变亚细胞定位</b>，作者据此提出「通过改变蛋白运输逃逸」。<b>对你的实操含义</b>：定位界面后可以用它扫描病原群体变异来预判逃逸，但<b>必须同时监测定位</b>，否则会漏掉「定位型逃逸」。预印本，未经同行评审。</div>
+</article>
+<article class="paper ext" data-dir="d4" data-tags="d4" id="E2">
+<div class="paper-head"><div class="paper-top"><span class="paper-idx">E2</span><span class="paper-kind">C 层 · 预印本（未同行评审）</span></div>
+<h3>effectorVAR：跨真菌基因组追踪效应子多样性与演化的流水线</h3>
+<p class="orig"><span class="zh">英文原题</span>effectorVAR: a pipeline for tracking effector diversity and evolution across fungal genomes</p>
+<p class="src"><span class="journal">预印本</span><time datetime="2026-12-02">2026-12-02</time><a href="https://doi.org/10.64898/2026.11.30.770197">10.64898/2026.11.30.770197</a></p>
+<div class="dirchips"><span class="chip" data-c="d4"><span class="chip-dot"></span>d4 · 水稻与作物抗病基因</span></div>
+<p class="authors"><span class="lbl">作者</span>Ana Margarida Sampaio（第一作者） 等 3 人；通讯作者：<b>Daniel Croll</b>。<br>主要单位：University of Neuchatel</p>
+</div>
+<section class="abstract"><div class="abs-head">摘要 · 逐句中英对照</div><div class="pair"><p class="s-en" lang="en">effectorVAR is a computational pipeline designed to investigate the diversity and evolution of effector genes typically found in genomes of fungal plant pathogens.</p><p class="s-zh"><b>effectorVAR</b> 是一个<b>计算流水线</b>，用于研究真菌植物病原基因组中通常存在的<b>效应子基因的多样性与演化</b>。</p></div><div class="pair"><p class="s-en" lang="en">The pipeline addresses a major opportunity presented by the broad availability of short-read genome sequencing data.</p><p class="s-zh">该流水线针对的是<b>短读长基因组测序数据广泛可得</b>所带来的一个重大机会。</p></div><div class="pair"><p class="s-en" lang="en">The fully automated workflow covers data access, genome assembly, identification of protein isoforms and investigations of major sequence changes.</p><p class="s-zh">这个<b>全自动工作流</b>涵盖<b>数据获取、基因组组装、蛋白异构体鉴定</b>以及<b>主要序列变化</b>的研究。</p></div><div class="pair"><p class="s-en" lang="en">Beyond producing draft genome assemblies, existing genome assemblies can be provided as mixed input.</p><p class="s-zh">除了产出<b>草图基因组组装</b>，也可以把<b>已有的基因组组装作为混合输入</b>提供。</p></div><div class="pair"><p class="s-en" lang="en">Assemblies are evaluated for contiguity and completeness.</p><p class="s-zh">组装结果会被评估<b>连续性与完整性</b>。</p></div><div class="pair"><p class="s-en" lang="en">For each sequence query, the pipeline extracts and aligns hit sequences, optionally recovers coding sequences and assesses the intactness of discovered open reading frames.</p><p class="s-zh">对每个序列查询，流水线会<b>提取并对齐命中序列</b>，可选择性地<b>恢复编码序列</b>，并<b>评估所发现开放阅读框的完整性</b>。</p></div><div class="pair"><p class="s-en" lang="en">Additional analyses include the investigation of mapped read depth to affirm the presence or absence of effectors, BUSCO-based completeness analyses and transposable element annotation of regions neighboring effectors.</p><p class="s-zh">其他分析包括：通过<b>比对读长深度</b>确认效应子的<b>存在或缺失</b>、<b>基于 BUSCO 的完整性分析</b>，以及效应子邻近区域的<b>转座子注释</b>。</p></div><div class="pair"><p class="s-en" lang="en">To address concerns with potentially paralogous effector sequences, known paralogous sequences can be provided as control queries, and hits that match a paralog better than the effector are excluded from all downstream analyses.</p><p class="s-zh">为解决<b>潜在旁系同源效应子序列</b>的干扰问题，可提供已知旁系同源序列作为<b>对照查询</b>；<b>命中序列若比效应子本身更匹配旁系同源，就会从所有下游分析中排除</b>。</p></div><div class="pair"><p class="s-en" lang="en">The pipeline provides a wide variety of output in different formats such as summary tables of effector isoforms, sequence alignments, phylogenetic trees, gene truncation analyses and sequence coverage data at the effector locus.</p><p class="s-zh">该流水线提供多种格式的丰富输出，例如效应子异构体汇总表、序列比对、<b>系统发育树</b>、<b>基因截短分析</b>，以及<b>效应子位点的序列覆盖度数据</b>。</p></div><div class="pair"><p class="s-en" lang="en">To evaluate the performance of the pipeline, we analyzed short-read sequencing datasets available for major plant pathogens including Zymoseptoria tritici , Magnaporthe oryzae , and Puccinia graminis f. sp. tritici .</p><p class="s-zh">为评估该流水线的表现，我们分析了多个<b>重要植物病原</b>可得的短读长测序数据集，包括 <i>Zymoseptoria tritici</i>、<i>Magnaporthe oryzae</i> 与 <i>Puccinia graminis</i> f. sp. <i>tritici</i>。</p></div><div class="pair"><p class="s-en" lang="en">The pipeline recovered the known effector diversity and provided genomic context to explain effector variation across strains.</p><p class="s-zh">该流水线<b>重现了已知的效应子多样性</b>，并提供了<b>基因组背景</b>以解释<b>不同菌株间的效应子变异</b>。</p></div><div class="pair"><p class="s-en" lang="en">effectorVAR is freely available at https://github.com/crolllab/effectorVAR.</p><p class="s-zh"><b>effectorVAR 可在 https://github.com/crolllab/effectorVAR 免费获取</b>。</p></div></section>
+<div class="readnote"><b>为何延伸阅读：</b>命中 <b>t7/d4</b>，补上了本轮的「监测」环节。它的设计出发点很实际——<b>短读长测序数据已广泛可得，但效应子信息没被系统利用</b>。功能覆盖了监测所需的全部要素：<b>组装（可混合输入已有组装）、蛋白异构体鉴定、编码序列恢复与 ORF 完整性、读长深度确认存在/缺失、BUSCO 完整性、效应子邻近转座子注释、以及旁系同源对照排除</b>。输出含<b>系统发育树与基因截短分析</b>。<b>与 T12 主题的教训直接呼应</b>：Fola 的突破型既有「丢失型」也有「获得型」，只做已知无毒基因 PCR 会漏掉后者——这类全效应子库流程正好补缺。<b>注意</b>：预印本，未经同行评审与独立验证，实际使用前应先用自有数据做一致性检验。</div>
+</article>
+</section>
+<section class="section" id="github">
+<div class="section-head"><span class="sh-k">08a</span><h2>AI4Science 开源项目动态（GitHub）</h2><span class="sh-count">63 个项目</span></div>
+<div class="alert"><h3>⚠️ 来源分层说明</h3><p>本层为 GitHub 开源项目动态，<b>不是同行评议文献</b>，与主榜论文严格分层，不得同等引用。星数/活跃度仅供筛选参考，不代表质量。</p><p>筛选口径：topic 检索 + 领域词/方法词三层闸门；活跃窗口 <b>45 天</b>，星数门槛 <b>≥30</b>。星数仅用于筛选，<b>不代表质量或适用性</b>。数据经 GitHub API 获取（日期为 UTC）。</p></div>
+<div class="table-wrap"><table class="glance"><caption>重点观察名单优先（本领域主流工具），其余按星数排序（共 18 个；完整清单见下方附录）</caption>
+<thead><tr><th>项目</th><th>分组</th><th>★</th><th>最近推送</th><th>说明</th></tr></thead><tbody>
+<tr><td class="g-t"><a href="https://github.com/google-deepmind/alphafold3">google-deepmind/alphafold3</a><br><span class="tier">Python</span></td><td class="g-d">蛋白质设计与结构预测 · 观察名单</td><td class="g-dt">8840</td><td class="g-dt">2026-12-03 <span class="tier">活跃</span></td><td class="g-j">AlphaFold 3 inference pipeline.</td></tr>
+<tr><td class="g-t"><a href="https://github.com/RosettaCommons/RFdiffusion">RosettaCommons/RFdiffusion</a><br><span class="tier">Python</span></td><td class="g-d">蛋白质设计与结构预测 · 观察名单</td><td class="g-dt">3159</td><td class="g-dt">2026-10-28 <span class="tier">活跃</span></td><td class="g-j">Code for running RFdiffusion</td></tr>
+<tr><td class="g-t"><a href="https://github.com/ComparativeGenomicsToolkit/cactus">ComparativeGenomicsToolkit/cactus</a><br><span class="tier">Python</span></td><td class="g-d">泛基因组 · 观察名单</td><td class="g-dt">725</td><td class="g-dt">2026-12-04 <span class="tier">活跃</span></td><td class="g-j">Official home of genome aligner based upon notion of Cactus graphs</td></tr>
+<tr><td class="g-t"><a href="https://github.com/pangenome/pggb">pangenome/pggb</a><br><span class="tier">Shell</span></td><td class="g-d">泛基因组 · 观察名单</td><td class="g-dt">522</td><td class="g-dt">2026-07-24 <span class="tier">一年内</span></td><td class="g-j">the pangenome graph builder</td></tr>
+<tr><td class="g-t"><a href="https://github.com/schneebergerlab/plotsr">schneebergerlab/plotsr</a><br><span class="tier">Python</span></td><td class="g-d">植物基因组学 · 观察名单</td><td class="g-dt">361</td><td class="g-dt">2026-07-27 <span class="tier">一年内</span></td><td class="g-j">Tool to plot synteny and structural rearrangements between genomes</td></tr>
+<tr><td class="g-t"><a href="https://github.com/tangerzhang/ALLHiC">tangerzhang/ALLHiC</a><br><span class="tier">Perl</span></td><td class="g-d">植物基因组学 · 观察名单</td><td class="g-dt">181</td><td class="g-dt">2024-10-20 <span class="tier">⚠ 停更 2 年</span></td><td class="g-j">ALLHiC: phasing and scaffolding polyploid genomes based on Hi-C data</td></tr>
+<tr><td class="g-t"><a href="https://github.com/limix/limix">limix/limix</a><br><span class="tier">Python</span></td><td class="g-d">GWAS / 关联分析 · 观察名单</td><td class="g-dt">120</td><td class="g-dt">2026-10-16 <span class="tier">活跃</span></td><td class="g-j">Linear mixed model for genomic analyses.</td></tr>
+<tr><td class="g-t"><a href="https://github.com/dougspeed/LDAK">dougspeed/LDAK</a><br><span class="tier">C</span></td><td class="g-d">GWAS / 关联分析 · 观察名单</td><td class="g-dt">53</td><td class="g-dt">2026-10-22 <span class="tier">活跃</span></td><td class="g-j"></td></tr>
+<tr><td class="g-t"><a href="https://github.com/maize-genetics/tassel-r">maize-genetics/tassel-r</a><br><span class="tier">R</span></td><td class="g-d">GWAS / 关联分析 · 观察名单</td><td class="g-dt">36</td><td class="g-dt">2026-10-21 <span class="tier">活跃</span></td><td class="g-j">R front-end for TASSEL 5</td></tr>
+<tr><td class="g-t"><a href="https://github.com/streamlit/streamlit">streamlit/streamlit</a><br><span class="tier">Python</span></td><td class="g-d">机器学习方法</td><td class="g-dt">46637</td><td class="g-dt">2026-12-04 <span class="tier">活跃</span></td><td class="g-j">Streamlit — The agent-native framework for data apps and dashboards.</td></tr>
+<tr><td class="g-t"><a href="https://github.com/synthetic-sciences/openscience">synthetic-sciences/openscience</a><br><span class="tier">TypeScript</span></td><td class="g-d">AI4Science 基础设施</td><td class="g-dt">4472</td><td class="g-dt">2026-12-04 <span class="tier">活跃</span></td><td class="g-j">The open-source AI workbench for scientific research</td></tr>
+<tr><td class="g-t"><a href="https://github.com/sokrypton/ColabFold">sokrypton/ColabFold</a><br><span class="tier">Jupyter Notebook</span></td><td class="g-d">AI4Science 基础设施</td><td class="g-dt">3012</td><td class="g-dt">2026-12-03 <span class="tier">活跃</span></td><td class="g-j">Making Protein folding accessible to all!</td></tr>
+<tr><td class="g-t"><a href="https://github.com/ai4s-research/open-science">ai4s-research/open-science</a><br><span class="tier">TypeScript</span></td><td class="g-d">AI4Science 基础设施</td><td class="g-dt">2150</td><td class="g-dt">2026-12-04 <span class="tier">活跃</span></td><td class="g-j">Open Science Desktop — local-first, model-agnostic AI research workbench for macOS, Windows &amp; Linux. Open-source Claude Science desktop alternative built on Tauri + MCP + agent skills.</td></tr>
+<tr><td class="g-t"><a href="https://github.com/zi-yue-1129/DATAGEN">zi-yue-1129/DATAGEN</a><br><span class="tier">Python</span></td><td class="g-d">大语言模型</td><td class="g-dt">1822</td><td class="g-dt">2026-11-30 <span class="tier">活跃</span></td><td class="g-j">DATAGEN: AI-driven multi-agent research assistant automating hypothesis generation, data analysis, and report writing.</td></tr>
+<tr><td class="g-t"><a href="https://github.com/scverse/scvi-tools">scverse/scvi-tools</a><br><span class="tier">Python</span></td><td class="g-d">单细胞基础模型</td><td class="g-dt">1740</td><td class="g-dt">2026-12-04 <span class="tier">活跃</span></td><td class="g-j">Deep probabilistic analysis of single-cell and spatial omics data</td></tr>
+<tr><td class="g-t"><a href="https://github.com/BradyAJohnston/MolecularNodes">BradyAJohnston/MolecularNodes</a><br><span class="tier">Python</span></td><td class="g-d">蛋白质设计与结构预测</td><td class="g-dt">1428</td><td class="g-dt">2026-12-03 <span class="tier">活跃</span></td><td class="g-j">Toolbox for molecular animations in Blender, powered by Geometry Nodes.</td></tr>
+<tr><td class="g-t"><a href="https://github.com/opensim-org/opensim-core">opensim-org/opensim-core</a><br><span class="tier">C++</span></td><td class="g-d">AI4Science 基础设施</td><td class="g-dt">1175</td><td class="g-dt">2026-12-04 <span class="tier">活跃</span></td><td class="g-j">SimTK OpenSim C++ libraries and command-line applications, and Java/Python wrapping.</td></tr>
+<tr><td class="g-t"><a href="https://github.com/xuzhougeng/wisp-science">xuzhougeng/wisp-science</a><br><span class="tier">Rust</span></td><td class="g-d">AI4Science 基础设施</td><td class="g-dt">1091</td><td class="g-dt">2026-12-04 <span class="tier">活跃</span></td><td class="g-j">Open-source, local-first desktop AI research workbench for scientific computing with Python/R, MCP bioinformatics tools, SSH/WSL/GPU runtimes, and OpenAI/Anthropic models.</td></tr>
+</tbody></table></div>
+<details class="morebox"><summary>其余 45 个项目（点击展开）</summary><div class="table-wrap"><table class="glance"><tbody>
+<tr><td class="g-t"><a href="https://github.com/3dmol/3Dmol.js">3dmol/3Dmol.js</a></td><td class="g-d">AI4Science 基础设施</td><td class="g-dt">★1040</td><td class="g-dt">2026-12-04</td></tr>
+<tr><td class="g-t"><a href="https://github.com/instadeepai/nucleotide-transformer">instadeepai/nucleotide-transformer</a></td><td class="g-d">基因组学工具</td><td class="g-dt">★947</td><td class="g-dt">2026-11-02</td></tr>
+<tr><td class="g-t"><a href="https://github.com/tanghaibao/jcvi">tanghaibao/jcvi</a></td><td class="g-d">基因组学工具</td><td class="g-dt">★939</td><td class="g-dt">2026-11-16</td></tr>
+<tr><td class="g-t"><a href="https://github.com/saeyslab/nichenetr">saeyslab/nichenetr</a></td><td class="g-d">单细胞基础模型</td><td class="g-dt">★693</td><td class="g-dt">2026-11-05</td></tr>
+<tr><td class="g-t"><a href="https://github.com/cafferychen777/mLLMCelltype">cafferychen777/mLLMCelltype</a></td><td class="g-d">AI4Science 基础设施</td><td class="g-dt">★664</td><td class="g-dt">2026-12-03</td></tr>
+<tr><td class="g-t"><a href="https://github.com/opencobra/cobrapy">opencobra/cobrapy</a></td><td class="g-d">AI4Science 基础设施</td><td class="g-dt">★602</td><td class="g-dt">2026-11-12</td></tr>
+<tr><td class="g-t"><a href="https://github.com/datamllab/OpenEBFM">datamllab/OpenEBFM</a></td><td class="g-d">大语言模型</td><td class="g-dt">★531</td><td class="g-dt">2026-11-03</td></tr>
+<tr><td class="g-t"><a href="https://github.com/pinellolab/DNA-Diffusion">pinellolab/DNA-Diffusion</a></td><td class="g-d">基因组学工具</td><td class="g-dt">★493</td><td class="g-dt">2026-12-03</td></tr>
+<tr><td class="g-t"><a href="https://github.com/gao-lab/GLUE">gao-lab/GLUE</a></td><td class="g-d">单细胞基础模型</td><td class="g-dt">★489</td><td class="g-dt">2026-11-03</td></tr>
+<tr><td class="g-t"><a href="https://github.com/RosettaCommons/rosetta">RosettaCommons/rosetta</a></td><td class="g-d">蛋白质设计与结构预测</td><td class="g-dt">★488</td><td class="g-dt">2026-12-04</td></tr>
+<tr><td class="g-t"><a href="https://github.com/HKU-BAL/Clair3">HKU-BAL/Clair3</a></td><td class="g-d">AI4Science 基础设施</td><td class="g-dt">★402</td><td class="g-dt">2026-12-04</td></tr>
+<tr><td class="g-t"><a href="https://github.com/OmicsML/dance">OmicsML/dance</a></td><td class="g-d">AI4Science 基础设施</td><td class="g-dt">★391</td><td class="g-dt">2026-11-20</td></tr>
+<tr><td class="g-t"><a href="https://github.com/Boom5426/Awesome-Virtual-Cell">Boom5426/Awesome-Virtual-Cell</a></td><td class="g-d">单细胞基础模型</td><td class="g-dt">★345</td><td class="g-dt">2026-12-01</td></tr>
+<tr><td class="g-t"><a href="https://github.com/Adibvafa/CodonTransformer">Adibvafa/CodonTransformer</a></td><td class="g-d">AI4Science 基础设施</td><td class="g-dt">★231</td><td class="g-dt">2026-11-27</td></tr>
+<tr><td class="g-t"><a href="https://github.com/DISCO-design/DISCO">DISCO-design/DISCO</a></td><td class="g-d">蛋白质设计与结构预测</td><td class="g-dt">★224</td><td class="g-dt">2026-11-10</td></tr>
+<tr><td class="g-t"><a href="https://github.com/FonaTech/Project_Chronos">FonaTech/Project_Chronos</a></td><td class="g-d">大语言模型</td><td class="g-dt">★209</td><td class="g-dt">2026-12-04</td></tr>
+<tr><td class="g-t"><a href="https://github.com/zjunlp/SciAtlas">zjunlp/SciAtlas</a></td><td class="g-d">AI4Science 基础设施</td><td class="g-dt">★176</td><td class="g-dt">2026-10-22</td></tr>
+<tr><td class="g-t"><a href="https://github.com/IAAR-Shanghai/ICSFSurvey">IAAR-Shanghai/ICSFSurvey</a></td><td class="g-d">大语言模型</td><td class="g-dt">★170</td><td class="g-dt">2026-11-02</td></tr>
+<tr><td class="g-t"><a href="https://github.com/HardyLaboratory/proteindj">HardyLaboratory/proteindj</a></td><td class="g-d">蛋白质设计与结构预测</td><td class="g-dt">★154</td><td class="g-dt">2026-11-23</td></tr>
+<tr><td class="g-t"><a href="https://github.com/xi-zhao/RunThePaper">xi-zhao/RunThePaper</a></td><td class="g-d">AI4Science 基础设施</td><td class="g-dt">★152</td><td class="g-dt">2026-11-15</td></tr>
+<tr><td class="g-t"><a href="https://github.com/MSDLLCpapers/ovo">MSDLLCpapers/ovo</a></td><td class="g-d">蛋白质设计与结构预测</td><td class="g-dt">★143</td><td class="g-dt">2026-10-30</td></tr>
+<tr><td class="g-t"><a href="https://github.com/moritztng/tt-bio">moritztng/tt-bio</a></td><td class="g-d">AI4Science 基础设施</td><td class="g-dt">★136</td><td class="g-dt">2026-12-04</td></tr>
+<tr><td class="g-t"><a href="https://github.com/Rockman6/CellSim">Rockman6/CellSim</a></td><td class="g-d">AI4Science 基础设施</td><td class="g-dt">★134</td><td class="g-dt">2026-11-02</td></tr>
+<tr><td class="g-t"><a href="https://github.com/PaddlePaddle/PaddleMaterials">PaddlePaddle/PaddleMaterials</a></td><td class="g-d">AI4Science 基础设施</td><td class="g-dt">★131</td><td class="g-dt">2026-12-04</td></tr>
+<tr><td class="g-t"><a href="https://github.com/PlantSimulationLab/Helios">PlantSimulationLab/Helios</a></td><td class="g-d">植物表型与图像</td><td class="g-dt">★118</td><td class="g-dt">2026-12-04</td></tr>
+<tr><td class="g-t"><a href="https://github.com/nf-core/proteinfold">nf-core/proteinfold</a></td><td class="g-d">蛋白质设计与结构预测</td><td class="g-dt">★116</td><td class="g-dt">2026-11-17</td></tr>
+<tr><td class="g-t"><a href="https://github.com/ssinder/bioinformatics-agent-skills">ssinder/bioinformatics-agent-skills</a></td><td class="g-d">蛋白质设计与结构预测</td><td class="g-dt">★92</td><td class="g-dt">2026-11-23</td></tr>
+<tr><td class="g-t"><a href="https://github.com/AlanLuSun/General-Keypoint-Detection">AlanLuSun/General-Keypoint-Detection</a></td><td class="g-d">基础模型</td><td class="g-dt">★81</td><td class="g-dt">2026-11-24</td></tr>
+<tr><td class="g-t"><a href="https://github.com/salilab/imp">salilab/imp</a></td><td class="g-d">蛋白质设计与结构预测</td><td class="g-dt">★81</td><td class="g-dt">2026-12-04</td></tr>
+<tr><td class="g-t"><a href="https://github.com/K-Dense-AI/drug-discovery-agent-skills">K-Dense-AI/drug-discovery-agent-skills</a></td><td class="g-d">蛋白质设计与结构预测</td><td class="g-dt">★73</td><td class="g-dt">2026-11-30</td></tr>
+<tr><td class="g-t"><a href="https://github.com/labstructbioinf/pLM-BLAST">labstructbioinf/pLM-BLAST</a></td><td class="g-d">蛋白质语言模型</td><td class="g-dt">★66</td><td class="g-dt">2026-10-22</td></tr>
+<tr><td class="g-t"><a href="https://github.com/AI-sandbox/snputils">AI-sandbox/snputils</a></td><td class="g-d">GWAS / 关联分析</td><td class="g-dt">★57</td><td class="g-dt">2026-12-03</td></tr>
+<tr><td class="g-t"><a href="https://github.com/Tomasz-Lab/Metagenomic-DeepFRI">Tomasz-Lab/Metagenomic-DeepFRI</a></td><td class="g-d">蛋白质设计与结构预测</td><td class="g-dt">★55</td><td class="g-dt">2026-11-16</td></tr>
+<tr><td class="g-t"><a href="https://github.com/Degiacomi-Lab/molearn">Degiacomi-Lab/molearn</a></td><td class="g-d">蛋白质设计与结构预测</td><td class="g-dt">★52</td><td class="g-dt">2026-11-26</td></tr>
+<tr><td class="g-t"><a href="https://github.com/pyrovelocity/pyrovelocity">pyrovelocity/pyrovelocity</a></td><td class="g-d">单细胞基础模型</td><td class="g-dt">★47</td><td class="g-dt">2026-12-04</td></tr>
+<tr><td class="g-t"><a href="https://github.com/IBM/AutoPeptideML">IBM/AutoPeptideML</a></td><td class="g-d">蛋白质语言模型</td><td class="g-dt">★42</td><td class="g-dt">2026-10-25</td></tr>
+<tr><td class="g-t"><a href="https://github.com/Pranavkhade/PACKMAN">Pranavkhade/PACKMAN</a></td><td class="g-d">蛋白质设计与结构预测</td><td class="g-dt">★40</td><td class="g-dt">2026-11-20</td></tr>
+<tr><td class="g-t"><a href="https://github.com/chempane/chempane">chempane/chempane</a></td><td class="g-d">蛋白质设计与结构预测</td><td class="g-dt">★35</td><td class="g-dt">2026-12-02</td></tr>
+<tr><td class="g-t"><a href="https://github.com/jvogan/proteus">jvogan/proteus</a></td><td class="g-d">蛋白质设计与结构预测</td><td class="g-dt">★32</td><td class="g-dt">2026-12-02</td></tr>
+<tr><td class="g-t"><a href="https://github.com/lightdock/lightdock-rust">lightdock/lightdock-rust</a></td><td class="g-d">蛋白质设计与结构预测</td><td class="g-dt">★31</td><td class="g-dt">2026-12-01</td></tr>
+<tr><td class="g-t"><a href="https://github.com/simonorozcoarias/Inpactor2">simonorozcoarias/Inpactor2</a></td><td class="g-d">植物基因组学</td><td class="g-dt">★30</td><td class="g-dt">2026-11-27</td></tr>
+<tr><td class="g-t"><a href="https://github.com/PlantSimulationLab/PyHelios">PlantSimulationLab/PyHelios</a></td><td class="g-d">植物表型与图像</td><td class="g-dt">★20</td><td class="g-dt">2026-12-04</td></tr>
+<tr><td class="g-t"><a href="https://github.com/UTokyo-FieldPhenomics-Lab/SPROUT">UTokyo-FieldPhenomics-Lab/SPROUT</a></td><td class="g-d">植物表型与图像</td><td class="g-dt">★10</td><td class="g-dt">2026-11-17</td></tr>
+<tr><td class="g-t"><a href="https://github.com/djaliloh/FrontVegV2">djaliloh/FrontVegV2</a></td><td class="g-d">植物表型与图像</td><td class="g-dt">★8</td><td class="g-dt">2026-11-10</td></tr>
+<tr><td class="g-t"><a href="https://github.com/oumarkme/TSDFGS">oumarkme/TSDFGS</a></td><td class="g-d">基因组选择</td><td class="g-dt">★5</td><td class="g-dt">2026-11-05</td></tr>
+</tbody></table></div></details>
+</section>
+<section class="section" id="news">
+<div class="section-head"><span class="sh-k">08c</span><h2>国内外研究进展（期刊动态 · 新闻）</h2><span class="sh-count">16 条命中方向（其中新增 3）</span></div>
+<div class="alert"><h3>⚠️ 来源分层说明</h3><p>本层为期刊新闻/研究动态 RSS 与预印本趋势，<b>属于动态线索而非同行评议结论的转述</b>；凡由 web_search 补充的条目须另标「未逐条核实」。</p><p>本层来自期刊官方 RSS（Cell / Science / Nature 系 / Wiley 等），窗口 <b>30 天</b>。「命中方向」= 标题/摘要出现 12 方向的关键词；「仅植物学相关」= 属本领域但不落在 12 个方向上，见下方附录。<b>RSS 条目标题由期刊提供，本简报未逐条核实其结论。</b></p></div>
+<div class="table-wrap"><table class="glance"><caption>命中 12 方向的最新动态</caption>
+<thead><tr><th>日期</th><th>来源</th><th>标题</th><th>方向</th><th>链接</th></tr></thead><tbody>
+<tr><td class="g-dt">2026-12-03</td><td class="g-j">New Phytologist</td><td class="g-t"><span class="tier">新</span> Spatial decoupling and herbivory tolerance stabilise a nursery pollination mutualism in an aquatic plant</td><td class="g-d">d4 </td><td class="g-dt"><a href="https://nph.onlinelibrary.wiley.com/doi/10.1111/nph.71476?af=R">原文</a></td></tr>
+<tr><td class="g-dt">2026-12-03</td><td class="g-j">Plant Biotechnology Journal</td><td class="g-t"><span class="tier">新</span> From Susceptibility Gene Knockout to Precision Rewiring of Susceptibility Networks in Crop Disease Resistance</td><td class="g-d">d4 </td><td class="g-dt"><a href="https://onlinelibrary.wiley.com/doi/10.1111/pbi.70787?af=R">原文</a></td></tr>
+<tr><td class="g-dt">2026-12-02</td><td class="g-j">Plant Journal</td><td class="g-t"><span class="tier">新</span> Interspecific adaptations in root system architecture define host tolerance of Arabidopsis to biotic stresses by root‐feeding nematodes</td><td class="g-d">d4 </td><td class="g-dt"><a href="https://onlinelibrary.wiley.com/doi/10.1111/tpj.71246?af=R">原文</a></td></tr>
+<tr><td class="g-dt">2026-12-03</td><td class="g-j">New Phytologist</td><td class="g-t">Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen</td><td class="g-d">d4 </td><td class="g-dt"><a href="https://nph.onlinelibrary.wiley.com/doi/10.1111/nph.71669?af=R">原文</a></td></tr>
+<tr><td class="g-dt">2026-12-02</td><td class="g-j">Nature</td><td class="g-t">Pangenome filtering and Asgard contributions to eukaryotes</td><td class="g-d">d3 </td><td class="g-dt"><a href="https://www.nature.com/articles/s41586-026-11261-5">原文</a></td></tr>
+<tr><td class="g-dt">2026-12-02</td><td class="g-j">Nature</td><td class="g-t">Reply to: Pangenome filtering and Asgard contributions to eukaryotes</td><td class="g-d">d3 </td><td class="g-dt"><a href="https://www.nature.com/articles/s41586-026-11260-6">原文</a></td></tr>
+<tr><td class="g-dt">2026-11-30</td><td class="g-j">Molecular Plant Pathology</td><td class="g-t">Adaptive Induction of Virulence‐Associated Genes in Magnaporthe oryzae Under Benzothiadiazole‐Induced Resistance in Rice</td><td class="g-d">d4 </td><td class="g-dt"><a href="https://bsppjournals.onlinelibrary.wiley.com/doi/10.1111/mpp.70389?af=R">原文</a></td></tr>
+<tr><td class="g-dt">2026-11-30</td><td class="g-j">Plant Journal</td><td class="g-t">A Phytophthora capsici WY/LWY effector S224 suppresses NLR‐mediated immunity in Nicotiana benthamiana</td><td class="g-d">d4 d5 </td><td class="g-dt"><a href="https://onlinelibrary.wiley.com/doi/10.1111/tpj.71262?af=R">原文</a></td></tr>
+<tr><td class="g-dt">2026-11-25</td><td class="g-j">Plant Biotechnology Journal</td><td class="g-t">Harnessing Host‐Pathogen Evolutionary Dynamics to Engineer Bacterial Blight and Leaf Streak Resistance in Basmati Rice</td><td class="g-d">d4 </td><td class="g-dt"><a href="https://onlinelibrary.wiley.com/doi/10.1111/pbi.70786?af=R">原文</a></td></tr>
+<tr><td class="g-dt">2026-11-25</td><td class="g-j">Plant Biotechnology Journal</td><td class="g-t">High‐Contiguity Haplotype‐Resolved Genome Assembly of the Hexaploid Actinidia valvata Rootstock Sheds Light on Waterlogging Resistance Gene</td><td class="g-d">d4 t1</td><td class="g-dt"><a href="https://onlinelibrary.wiley.com/doi/10.1111/pbi.70695?af=R">原文</a></td></tr>
+<tr><td class="g-dt">2026-11-25</td><td class="g-j">Plant Biotechnology Journal</td><td class="g-t">The Cytosolic Iron–Sulfur Cluster Assembly Targeting Complex Is Hijacked by Magnaporthe Effector AvrPi9 to Suppress Rice Resistance</td><td class="g-d">d4 </td><td class="g-dt"><a href="https://onlinelibrary.wiley.com/doi/10.1111/pbi.70773?af=R">原文</a></td></tr>
+<tr><td class="g-dt">2026-11-25</td><td class="g-j">Plant Biotechnology Journal</td><td class="g-t">ZmPHO2‐Mediated Phosphorus Homeostasis Modulates PAMP‐Triggered Immunity and Disease Resistance in Maize</td><td class="g-d">d4 </td><td class="g-dt"><a href="https://onlinelibrary.wiley.com/doi/10.1111/pbi.70778?af=R">原文</a></td></tr>
+<tr><td class="g-dt">2026-11-23</td><td class="g-j">New Phytologist</td><td class="g-t">MdEF‐Tu‐associated translational reprogramming modulates apple disease resistance through the MdGAPC2–autophagy pathway</td><td class="g-d">d4 </td><td class="g-dt"><a href="https://nph.onlinelibrary.wiley.com/doi/10.1111/nph.71776?af=R">原文</a></td></tr>
+<tr><td class="g-dt">2026-11-20</td><td class="g-j">New Phytologist</td><td class="g-t">Coordinated immune, chloroplast and chemical defences underpin BYDV and aphid resistance in barley carrying a Ryd4Hb introgression</td><td class="g-d">d4 </td><td class="g-dt"><a href="https://nph.onlinelibrary.wiley.com/doi/10.1111/nph.71725?af=R">原文</a></td></tr>
+<tr><td class="g-dt">2026-11-20</td><td class="g-j">New Phytologist</td><td class="g-t">The rice peptide OsWIH2 intercepts a planthopper‐specific salivary protein SP4 to confer resistance and growth enhancement</td><td class="g-d">d4 </td><td class="g-dt"><a href="https://nph.onlinelibrary.wiley.com/doi/10.1111/nph.71758?af=R">原文</a></td></tr>
+<tr><td class="g-dt">2026-11-18</td><td class="g-j">New Phytologist</td><td class="g-t">Lanosterol is the biosynthetic precursor of solanoeclepins, root‐secreted hatching factors for potato cyst nematodes</td><td class="g-d">d4 </td><td class="g-dt"><a href="https://nph.onlinelibrary.wiley.com/doi/10.1111/nph.71760?af=R">原文</a></td></tr>
+</tbody></table></div>
+<details class="morebox"><summary>仅植物学相关、未落在 12 方向的 96 条（点击展开，可作为领域背景）</summary><div class="table-wrap"><table class="glance"><tbody>
+<tr><td class="g-dt">2026-12-04</td><td class="g-j">Nature Communications</td><td class="g-t"><a href="https://www.nature.com/articles/s41467-026-80573-x">Cancer nanovaccine derived from chemotherapy-treated tumor cell vesicles with spherical nucleic acids adjuvant</a></td></tr>
+<tr><td class="g-dt">2026-12-04</td><td class="g-j">New Phytologist</td><td class="g-t"><a href="https://nph.onlinelibrary.wiley.com/doi/10.1111/nph.71793?af=R">Divergent chitin recognition in structurally conserved plant CERK receptors</a></td></tr>
+<tr><td class="g-dt">2026-12-04</td><td class="g-j">New Phytologist</td><td class="g-t"><a href="https://nph.onlinelibrary.wiley.com/doi/10.1111/nph.71802?af=R">Quiescent subterranean genotype bank in trembling aspen (Populus tremuloides) revealed by disturbance and maintained through root grafting</a></td></tr>
+<tr><td class="g-dt">2026-12-04</td><td class="g-j">Plant Biotechnology Journal</td><td class="g-t"><a href="https://onlinelibrary.wiley.com/doi/10.1111/pbi.70808?af=R">MdMPK16‐1/2 Phosphorylate MdNAC104 in Response to Calcium Signalling to Enhance Apple Cold Tolerance by Promoting Sucrose and ABA Accumulation</a></td></tr>
+<tr><td class="g-dt">2026-12-04</td><td class="g-j">Plant Journal</td><td class="g-t"><a href="https://onlinelibrary.wiley.com/doi/10.1111/tpj.71277?af=R">Organ context dominates cell identity across a multi‐organ single‐cell atlas of grapevine</a></td></tr>
+<tr><td class="g-dt">2026-12-04</td><td class="g-j">Plant Journal</td><td class="g-t"><a href="https://onlinelibrary.wiley.com/doi/10.1111/tpj.71278?af=R">Correction to “Heritable virus‐induced germline editing in tomato”</a></td></tr>
+<tr><td class="g-dt">2026-12-03</td><td class="g-j">New Phytologist</td><td class="g-t"><a href="https://nph.onlinelibrary.wiley.com/doi/10.1111/nph.71545?af=R">The third dimension of root economics space</a></td></tr>
+<tr><td class="g-dt">2026-12-03</td><td class="g-j">New Phytologist</td><td class="g-t"><a href="https://nph.onlinelibrary.wiley.com/doi/10.1111/nph.71398?af=R">Coordination between root exudation rates and root conservation traits under simultaneous warming and nitrogen addition</a></td></tr>
+<tr><td class="g-dt">2026-12-03</td><td class="g-j">Plant Biotechnology Journal</td><td class="g-t"><a href="https://onlinelibrary.wiley.com/doi/10.1111/pbi.70767?af=R">SlEBF3 Controls Flavonoid Biosynthesis by Mediating the Ubiquitination‐Dependent Degradation of SlMYB12 in Tomato Fruit</a></td></tr>
+<tr><td class="g-dt">2026-12-03</td><td class="g-j">Plant Journal</td><td class="g-t"><a href="https://onlinelibrary.wiley.com/doi/10.1111/tpj.71200?af=R">Phosphorylated PdbKH1 and its interacting protein PdbTad2 regulate salt‐stress responses in Shanxin poplar</a></td></tr>
+<tr><td class="g-dt">2026-12-03</td><td class="g-j">Plant Journal</td><td class="g-t"><a href="https://onlinelibrary.wiley.com/doi/10.1111/tpj.71276?af=R">Control of panicle branching and grain number by the Gnp4‐LAX1‐RGN1 regulatory module in rice</a></td></tr>
+<tr><td class="g-dt">2026-12-02</td><td class="g-j">Plant Biotechnology Journal</td><td class="g-t"><a href="https://onlinelibrary.wiley.com/doi/10.1111/pbi.70799?af=R">Doubling Meiotic Crossovers by Overexpressing HEI10 in Rice to Enhance Chromatid Haplotype Diversity for Hybrid Breeding</a></td></tr>
+<tr><td class="g-dt">2026-12-02</td><td class="g-j">Plant Biotechnology Journal</td><td class="g-t"><a href="https://onlinelibrary.wiley.com/doi/10.1111/pbi.70790?af=R">The Fgk3‐FgTup1‐FgMsn2 Cascade Orchestrates Transcriptional Adaptation to Lithium Stress in Fusarium graminearum</a></td></tr>
+<tr><td class="g-dt">2026-12-02</td><td class="g-j">Plant Journal</td><td class="g-t"><a href="https://onlinelibrary.wiley.com/doi/10.1111/tpj.71281?af=R">Arabidopsis MIKC* type MADS‐box transcription factors redundantly regulate male gametophyte development</a></td></tr>
+<tr><td class="g-dt">2026-12-03</td><td class="g-j">New Phytologist</td><td class="g-t"><a href="https://nph.onlinelibrary.wiley.com/doi/10.1111/nph.71655?af=R">Unpacking the origins of among‐ and within‐individual variation in pollen quantity and quality: implications for crop yield and breeding</a></td></tr>
+<tr><td class="g-dt">2026-12-03</td><td class="g-j">New Phytologist</td><td class="g-t"><a href="https://nph.onlinelibrary.wiley.com/doi/10.1111/nph.71716?af=R">Aligning auxin supply to developmental demand in adventitious rooting</a></td></tr>
+<tr><td class="g-dt">2026-12-03</td><td class="g-j">New Phytologist</td><td class="g-t"><a href="https://nph.onlinelibrary.wiley.com/doi/10.1111/nph.71680?af=R">Ten rules for identifying horizontal gene transfers in deep plant phylogenies</a></td></tr>
+<tr><td class="g-dt">2026-12-03</td><td class="g-j">New Phytologist</td><td class="g-t"><a href="https://nph.onlinelibrary.wiley.com/doi/10.1111/nph.71662?af=R">The homologous GRAS transcription factors RAM1 and RAD1 coordinate shared and separate gene networks to regulate arbuscular mycorrhiza symbiosis</a></td></tr>
+<tr><td class="g-dt">2026-12-03</td><td class="g-j">New Phytologist</td><td class="g-t"><a href="https://nph.onlinelibrary.wiley.com/doi/10.1111/nph.71671?af=R">Emerging roles of inositol pyrophosphates in plants: from environmental stress acclimation to hormonal responses and terrestrialization</a></td></tr>
+<tr><td class="g-dt">2026-12-03</td><td class="g-j">New Phytologist</td><td class="g-t"><a href="https://nph.onlinelibrary.wiley.com/doi/10.1111/nph.71696?af=R">From isotopologues to isotopomers: advances in mass spectrometry‐based positional 13C analysis in plants</a></td></tr>
+<tr><td class="g-dt">2026-12-03</td><td class="g-j">New Phytologist</td><td class="g-t"><a href="https://nph.onlinelibrary.wiley.com/doi/10.1111/nph.71703?af=R">Trait‐based plant ecology: some history and some future</a></td></tr>
+<tr><td class="g-dt">2026-12-03</td><td class="g-j">New Phytologist</td><td class="g-t"><a href="https://nph.onlinelibrary.wiley.com/doi/10.1111/nph.71653?af=R">Soil engineering by an invasive ant reprograms plant growth–defense trade‐offs to entrench a tripartite mutualism</a></td></tr>
+<tr><td class="g-dt">2026-12-03</td><td class="g-j">New Phytologist</td><td class="g-t"><a href="https://nph.onlinelibrary.wiley.com/doi/10.1111/nph.71659?af=R">Arabidopsis cyclin‐dependent kinases and MAP65 phosphorylation link microtubule dynamics with salt stress adaptation</a></td></tr>
+<tr><td class="g-dt">2026-12-03</td><td class="g-j">New Phytologist</td><td class="g-t"><a href="https://nph.onlinelibrary.wiley.com/doi/10.1111/nph.71664?af=R">A St‐derived genome contributes to the formation of the wheat BB genome</a></td></tr>
+<tr><td class="g-dt">2026-12-03</td><td class="g-j">New Phytologist</td><td class="g-t"><a href="https://nph.onlinelibrary.wiley.com/doi/10.1111/nph.71667?af=R">Root hairs and mycorrhiza represent alternative phylogenetically conserved strategies for belowground absorptive surface maximization</a></td></tr>
+<tr><td class="g-dt">2026-12-03</td><td class="g-j">New Phytologist</td><td class="g-t"><a href="https://nph.onlinelibrary.wiley.com/doi/10.1111/nph.71672?af=R">A RIN‐SlJMJ6 transcriptional–epigenetic module activates carotenoid biosynthesis through H3K27me3 demethylation in tomato</a></td></tr>
+<tr><td class="g-dt">2026-12-03</td><td class="g-j">New Phytologist</td><td class="g-t"><a href="https://nph.onlinelibrary.wiley.com/doi/10.1111/nph.71675?af=R">Four universal modules and their combinations for decoding amplitude and frequency of Ca2+ signals in plants</a></td></tr>
+<tr><td class="g-dt">2026-12-03</td><td class="g-j">New Phytologist</td><td class="g-t"><a href="https://nph.onlinelibrary.wiley.com/doi/10.1111/nph.71681?af=R">Leaf nutrient resorption across contrasting soil parent materials: it is not just about efficiency</a></td></tr>
+<tr><td class="g-dt">2026-12-03</td><td class="g-j">New Phytologist</td><td class="g-t"><a href="https://nph.onlinelibrary.wiley.com/doi/10.1111/nph.71695?af=R">A beneficial root endophyte buffers natural variation in pathogen susceptibility across Arabidopsis accessions</a></td></tr>
+<tr><td class="g-dt">2026-12-03</td><td class="g-j">New Phytologist</td><td class="g-t"><a href="https://nph.onlinelibrary.wiley.com/doi/10.1111/nph.71701?af=R">Rice bZIP11 acts as a transcriptional repressor that negatively regulates photosynthesis in response to nitrogen deficiency</a></td></tr>
+<tr><td class="g-dt">2026-12-03</td><td class="g-j">New Phytologist</td><td class="g-t"><a href="https://nph.onlinelibrary.wiley.com/doi/10.1111/nph.71654?af=R">Cell wall integrity and elicitor peptide signaling modulate jasmonic acid‐mediated camalexin production in Arabidopsis</a></td></tr>
+<tr><td class="g-dt">2026-12-02</td><td class="g-j">Nature</td><td class="g-t"><a href="https://www.nature.com/articles/d41586-026-03903-5">‘Ghost’ ships revealed by microphone-toting seabirds</a></td></tr>
+<tr><td class="g-dt">2026-12-02</td><td class="g-j">Nature</td><td class="g-t"><a href="https://www.nature.com/articles/d41586-026-03686-9">Cooperation and conflict below ground</a></td></tr>
+<tr><td class="g-dt">2026-12-02</td><td class="g-j">Nature</td><td class="g-t"><a href="https://www.nature.com/articles/s41586-026-11358-x">Fungal–bacterial cooperation secures plant growth under nitrogen limitation</a></td></tr>
+<tr><td class="g-dt">2026-12-02</td><td class="g-j">New Phytologist</td><td class="g-t"><a href="https://nph.onlinelibrary.wiley.com/doi/10.1111/nph.71778?af=R">Cytochrome c6A is important for growth in fluctuating light and maintenance of the photosynthetic redox balance in Chlamydomonas reinhardtii</a></td></tr>
+<tr><td class="g-dt">2026-12-01</td><td class="g-j">New Phytologist</td><td class="g-t"><a href="https://nph.onlinelibrary.wiley.com/doi/10.1111/nph.71775?af=R">Were arbuscular mycorrhizal fungi drivers or passengers of plant terrestrialization? Current knowledge gaps, challenges and limitations</a></td></tr>
+<tr><td class="g-dt">2026-12-01</td><td class="g-j">New Phytologist</td><td class="g-t"><a href="https://nph.onlinelibrary.wiley.com/doi/10.1111/nph.71801?af=R">Linking natural history, floral traits and phylogenetic signal to understand florivory in a biodiversity hotspot</a></td></tr>
+<tr><td class="g-dt">2026-12-01</td><td class="g-j">Plant Biotechnology Journal</td><td class="g-t"><a href="https://onlinelibrary.wiley.com/doi/10.1111/pbi.70801?af=R">3′ UTR Editing Stabilizes GA 2‐Oxidase mRNAs and Fine‐Tunes Gibberellin Catabolism to Generate Semi‐Dwarf Maize</a></td></tr>
+<tr><td class="g-dt">2026-12-01</td><td class="g-j">Plant Biotechnology Journal</td><td class="g-t"><a href="https://onlinelibrary.wiley.com/doi/10.1111/pbi.70800?af=R">The miR4407‐GmIPT3 Module Orchestrates Shoot Regeneration and Enhances In Planta Transformation in Soybean</a></td></tr>
+<tr><td class="g-dt">2026-12-01</td><td class="g-j">Plant Journal</td><td class="g-t"><a href="https://onlinelibrary.wiley.com/doi/10.1111/tpj.71270?af=R">Amplification‐free CRISPR/Cas13a‐based viroid detection in RNA extracts from infected plants</a></td></tr>
+<tr><td class="g-dt">2026-12-01</td><td class="g-j">Plant Journal</td><td class="g-t"><a href="https://onlinelibrary.wiley.com/doi/10.1111/tpj.71249?af=R">Proteomic analysis provides new insight for autophagy‐mediated desiccation tolerance of Syntrichia caninervis</a></td></tr>
+<tr><td class="g-dt">2026-11-30</td><td class="g-j">New Phytologist</td><td class="g-t"><a href="https://nph.onlinelibrary.wiley.com/doi/10.1111/nph.71784?af=R">Plant host identity shapes the taxonomic composition and functional potential of the Rhizophagus irregularis hyphosphere microbiome</a></td></tr>
+<tr><td class="g-dt">2026-11-30</td><td class="g-j">New Phytologist</td><td class="g-t"><a href="https://nph.onlinelibrary.wiley.com/doi/10.1111/nph.71753?af=R">The PIF4‐BBX17‐FBA8 module integrates light quality and cold signaling to enhance tomato chilling tolerance via sugar accumulation</a></td></tr>
+<tr><td class="g-dt">2026-11-30</td><td class="g-j">New Phytologist</td><td class="g-t"><a href="https://nph.onlinelibrary.wiley.com/doi/10.1111/nph.71792?af=R">High light‐induced protein turnover reveals carbon and nitrogen metabolic flux intensity in rice</a></td></tr>
+<tr><td class="g-dt">2026-11-30</td><td class="g-j">New Phytologist</td><td class="g-t"><a href="https://nph.onlinelibrary.wiley.com/doi/10.1111/nph.71790?af=R">Phosphorylation of HSFA6b by SnRK2.2 and SnRK2.3 promotes ABA‐mediated drought tolerance in Arabidopsis</a></td></tr>
+<tr><td class="g-dt">2026-11-30</td><td class="g-j">Molecular Plant Pathology</td><td class="g-t"><a href="https://bsppjournals.onlinelibrary.wiley.com/doi/10.1111/mpp.70287?af=R">Issue Information</a></td></tr>
+<tr><td class="g-dt">2026-11-30</td><td class="g-j">Plant Biotechnology Journal</td><td class="g-t"><a href="https://onlinelibrary.wiley.com/doi/10.1111/pbi.70802?af=R">A TgHSF18–TgMYB3 Module Coordinates TgELO1–TgDES1 Activation to Enhance Sciadonic Acid Biosynthesis in Torreya grandis Kernels</a></td></tr>
+<tr><td class="g-dt">2026-11-30</td><td class="g-j">Plant Journal</td><td class="g-t"><a href="https://onlinelibrary.wiley.com/doi/10.1111/tpj.71271?af=R">TaNF‐YC4‐TaHSFC3B/TabZIP111‐TaPOD/TaCYP707A‐6D module regulates drought stress response in wheat</a></td></tr>
+<tr><td class="g-dt">2026-11-30</td><td class="g-j">Plant Journal</td><td class="g-t"><a href="https://onlinelibrary.wiley.com/doi/10.1111/tpj.71258?af=R">Zea Lip: an atlas of glycerolipid profiles across leaf development in maize</a></td></tr>
+<tr><td class="g-dt">2026-11-30</td><td class="g-j">Plant Journal</td><td class="g-t"><a href="https://onlinelibrary.wiley.com/doi/10.1111/tpj.71267?af=R">Multilayer activation and feedback inhibition of anthocyanin biosynthesis co‐regulated by StMADS23 and StMYB30 in pigmented potato tuber flesh</a></td></tr>
+<tr><td class="g-dt">2026-11-30</td><td class="g-j">Plant Journal</td><td class="g-t"><a href="https://onlinelibrary.wiley.com/doi/10.1111/tpj.70950?af=R">Issue Information</a></td></tr>
+<tr><td class="g-dt">2026-11-28</td><td class="g-j">New Phytologist</td><td class="g-t"><a href="https://nph.onlinelibrary.wiley.com/doi/10.1111/nph.71783?af=R">Geographic variation of tannin allocation contributes to seedling emergence timing in oak</a></td></tr>
+<tr><td class="g-dt">2026-11-27</td><td class="g-j">New Phytologist</td><td class="g-t"><a href="https://nph.onlinelibrary.wiley.com/doi/10.1111/nph.71777?af=R">Gibberellins repress flowering in Citrus by disrupting DELLA–NF‐YA1 activation of FT</a></td></tr>
+<tr><td class="g-dt">2026-11-27</td><td class="g-j">New Phytologist</td><td class="g-t"><a href="https://nph.onlinelibrary.wiley.com/doi/10.1111/nph.71780?af=R">The aridity niche of eucalypt species is strongly predicted by petiole xylem area to leaf area ratio and phylogeny</a></td></tr>
+<tr><td class="g-dt">2026-11-26</td><td class="g-j">New Phytologist</td><td class="g-t"><a href="https://nph.onlinelibrary.wiley.com/doi/10.1111/nph.71779?af=R">Thermal acclimation of nocturnal leaf dark respiration in a C4 tropical grassland under long‐term field warming of 2°C</a></td></tr>
+<tr><td class="g-dt">2026-11-25</td><td class="g-j">Cell</td><td class="g-t"><a href="https://www.cell.com/cell/fulltext/S0092-8674(26)01335-8?rss=yes">Revisiting the chemical alphabet of nucleic acids</a></td></tr>
+<tr><td class="g-dt">2026-11-25</td><td class="g-j">Plant Biotechnology Journal</td><td class="g-t"><a href="https://onlinelibrary.wiley.com/doi/10.1111/pbi.70794?af=R">Issue Information</a></td></tr>
+<tr><td class="g-dt">2026-11-25</td><td class="g-j">Plant Biotechnology Journal</td><td class="g-t"><a href="https://onlinelibrary.wiley.com/doi/10.1111/pbi.70771?af=R">Lessons From CABBI: Advancing Vegetative Oil Production in C4 Crops Through a Vertically Integrated DBTL Framework</a></td></tr>
+<tr><td class="g-dt">2026-11-25</td><td class="g-j">Plant Biotechnology Journal</td><td class="g-t"><a href="https://onlinelibrary.wiley.com/doi/10.1111/pbi.70784?af=R">mRNA Decay Mediates Evolution and Biological Functions in Plant Gene Expression</a></td></tr>
+<tr><td class="g-dt">2026-11-25</td><td class="g-j">Plant Biotechnology Journal</td><td class="g-t"><a href="https://onlinelibrary.wiley.com/doi/10.1111/pbi.70749?af=R">Programmable Domestication: CRISPR, Pan‐Genomics and System Level Engineering for Next‐Generation Crops</a></td></tr>
+</tbody></table></div></details>
+</section>
+<section class="section" id="coverage">
+<div class="section-head"><span class="sh-k">08e</span><h2>本期覆盖说明</h2><span class="sh-count">人工声明</span></div>
+<div class="alert alert-warn"><h3>论文层覆盖情况</h3><p>本期为<b>T04 第二轮</b>（视角：知道靶标之后能做什么）。第一轮（2026-11-13）讲效应子如何抑制免疫，本轮问「靶标鉴定出来之后能拿它做什么」。从 T04 现有 <b>25 篇</b>池中语义筛出 <b>11 篇</b>，另新增今日两篇（AvrRvi6、effectorVAR）。常规 7 天窗口新增 <b>42 篇</b>，效应子相关 <b>4 篇</b>（其中 2 篇出卡）。4 张卡片真实首发日：<b>Verticillium dahliae CAP-c <b>2026-11-05</b>、The Cytosolic Iron-Sulfur  <b>2026-10-21</b>、Molecular basis of AvrRvi6 <b>2026-11-30</b>、effectorVAR: a pipeline fo <b>2026-12-02</b></b>（均经 EPMC 回查确认）。<b>本期起延期记录已保留 abstract 字段</b>（此前为空，导致 theme_index --pool all 无法利用）。</p></div>
+</section>
+<section class="section" id="priority">
+<div class="section-head"><span class="sh-k">08d</span><h2>优先方向补网记录</h2><span class="sh-count">40 条被排除</span></div>
+<div class="alert"><h3>说明</h3><p>当常规检索连续多日空窗时，会用<b>优先方向专项检索</b>（d5/t5/t6/t7 的窄术语 + 预印本平台）补网。补网按术语召回，会带进与 12 方向<b>仅术语层面相关</b>的条目——下表如实列出<b>被排除</b>的条目与原因，避免「悄悄丢掉」。</p></div>
+<div class="table-wrap"><table class="glance"><caption>补网召回但未纳入主榜/延伸的条目</caption>
+<thead><tr><th>日期</th><th>DOI</th><th>标题</th><th>排除原因</th></tr></thead><tbody>
+<tr><td class="g-dt">2026-12-02</td><td class="g-dt">10.1016/j.molp.2026.11.016</td><td class="g-t">DeepTAN: A graph-based deep learning architecture for trait-aware gene network inference and functional gene prioritization</td><td class="g-j">本期未生成卡片（T04 第二轮综述 + 4 张卡片已占满人工复核时间）；**建议下期复核**。</td></tr>
+<tr><td class="g-dt">2026-12-02</td><td class="g-dt">10.1038/s41586-026-11358-x</td><td class="g-t">Fungal-bacterial cooperation secures plant growth under nitrogen limitation</td><td class="g-j">本期未生成卡片（T04 第二轮综述 + 4 张卡片已占满人工复核时间）；**建议下期复核**。</td></tr>
+<tr><td class="g-dt">2026-12-02</td><td class="g-dt">10.1016/j.molp.2026.11.015</td><td class="g-t">Oat2035: Revive oat production through innovative research and targeted breeding</td><td class="g-j">本期未生成卡片（T04 第二轮综述 + 4 张卡片已占满人工复核时间）；**建议下期复核**。</td></tr>
+<tr><td class="g-dt">2026-12-01</td><td class="g-dt">10.1038/s41588-026-02847-w</td><td class="g-t">Root microbiota enhance rice salt tolerance via a specific bacterial metabolite</td><td class="g-j">本期未生成卡片（T04 第二轮综述 + 4 张卡片已占满人工复核时间）；**建议下期复核**。</td></tr>
+<tr><td class="g-dt">2026-12-03</td><td class="g-dt">10.1111/pbi.70787</td><td class="g-t">From Susceptibility Gene Knockout to Precision Rewiring of Susceptibility Networks in Crop Disease Resistance</td><td class="g-j">本期未生成卡片（T04 第二轮综述 + 4 张卡片已占满人工复核时间）；**建议下期复核**。</td></tr>
+<tr><td class="g-dt">2026-12-03</td><td class="g-dt">10.1093/plphys/kiag893</td><td class="g-t">A Structural Perspective on Signaling Mechanisms of Plant Phytochromes</td><td class="g-j">本期未生成卡片（T04 第二轮综述 + 4 张卡片已占满人工复核时间）；**建议下期复核**。</td></tr>
+<tr><td class="g-dt">2026-12-02</td><td class="g-dt">10.1016/j.xplc.2026.102211</td><td class="g-t">T2T assembly and genus-level pan-genome coupled with multi-omics reveal the regulatory landscape of walnut seed development and lipid metabolism evolution</td><td class="g-j">本期未生成卡片（T04 第二轮综述 + 4 张卡片已占满人工复核时间）；**建议下期复核**。</td></tr>
+<tr><td class="g-dt">2026-12-02</td><td class="g-dt">10.1016/j.xplc.2026.102209</td><td class="g-t">Genome-wide association study identifies a superior allele of the OsZIP10 transporter conferring altered Zn/Cd metal selectivity ideal for Zn biofortification in rice</td><td class="g-j">本期未生成卡片（T04 第二轮综述 + 4 张卡片已占满人工复核时间）；**建议下期复核**。</td></tr>
+<tr><td class="g-dt">2026-12-02</td><td class="g-dt">10.1016/j.xplc.2026.102210</td><td class="g-t">Sugar competition and allocation regulation in plant-pathogen interactions</td><td class="g-j">本期未生成卡片（T04 第二轮综述 + 4 张卡片已占满人工复核时间）；**建议下期复核**。</td></tr>
+<tr><td class="g-dt">2026-12-02</td><td class="g-dt">10.1016/j.xplc.2026.102212</td><td class="g-t">Towards functional metabolomics - utilizing metabolome wide association studies as a route to provide mechanistic insight into the role of metabolites in physiological processes</td><td class="g-j">本期未生成卡片（T04 第二轮综述 + 4 张卡片已占满人工复核时间）；**建议下期复核**。</td></tr>
+<tr><td class="g-dt">2026-12-02</td><td class="g-dt">10.1186/s12870-026-10233-1</td><td class="g-t">Efficacy of Leobordea platycarpa extracts-loaded chitosan nanocomposites in controlling Fusarium wilt disease in Nigella sativa plant</td><td class="g-j">本期未生成卡片（T04 第二轮综述 + 4 张卡片已占满人工复核时间）；**建议下期复核**。</td></tr>
+<tr><td class="g-dt">2026-12-02</td><td class="g-dt">10.1007/s00299-026-04065-4</td><td class="g-t">From physicochemical stress perception to adaptive signaling in plants: calcium, condensates, receptor kinases and growth-stress integration</td><td class="g-j">本期未生成卡片（T04 第二轮综述 + 4 张卡片已占满人工复核时间）；**建议下期复核**。</td></tr>
+<tr><td class="g-dt">2026-12-02</td><td class="g-dt">10.1111/jipb.70464</td><td class="g-t">Manipulating carotenoid biosynthesis results in pleiotropic effects on fruit aroma and abiotic stress tolerance in biofortified tomatoes</td><td class="g-j">本期未生成卡片（T04 第二轮综述 + 4 张卡片已占满人工复核时间）；**建议下期复核**。</td></tr>
+<tr><td class="g-dt">2026-12-02</td><td class="g-dt">10.1111/pbi.70790</td><td class="g-t">The Fgk3-FgTup1-FgMsn2 Cascade Orchestrates Transcriptional Adaptation to Lithium Stress in Fusarium graminearum</td><td class="g-j">本期未生成卡片（T04 第二轮综述 + 4 张卡片已占满人工复核时间）；**建议下期复核**。</td></tr>
+<tr><td class="g-dt">2026-12-01</td><td class="g-dt">10.1016/j.xplc.2026.102205</td><td class="g-t">A ZmWAK-ZmPLK1 kinase module activates MAPK cascades to confer head smut resistance in maize</td><td class="g-j">本期未生成卡片（T04 第二轮综述 + 4 张卡片已占满人工复核时间）；**建议下期复核**。</td></tr>
+<tr><td class="g-dt">2026-12-01</td><td class="g-dt">10.1007/s00299-026-04062-7</td><td class="g-t">FaUGT71W8 participates in the glycosylation of kaempferol in strawberry and elevates its antioxidant capacity</td><td class="g-j">本期未生成卡片（T04 第二轮综述 + 4 张卡片已占满人工复核时间）；**建议下期复核**。</td></tr>
+<tr><td class="g-dt">2026-12-01</td><td class="g-dt">10.1093/jxb/erag598</td><td class="g-t">Mechanistic Underpinnings of the Endophyte-Pathogen Continuum in Plant-Microbe Interactions</td><td class="g-j">本期未生成卡片（T04 第二轮综述 + 4 张卡片已占满人工复核时间）；**建议下期复核**。</td></tr>
+<tr><td class="g-dt">2026-12-01</td><td class="g-dt">10.1093/jxb/erag599</td><td class="g-t">An apple MdSNI1-like protein positively regulates disease resistance and is transcriptionally activated by MdTGA2.2 and MdWRKY40</td><td class="g-j">本期未生成卡片（T04 第二轮综述 + 4 张卡片已占满人工复核时间）；**建议下期复核**。</td></tr>
+<tr><td class="g-dt">2026-12-01</td><td class="g-dt">10.1111/mpp.70389</td><td class="g-t">Adaptive Induction of Virulence-Associated Genes in Magnaporthe oryzae Under Benzothiadiazole-Induced Resistance in Rice</td><td class="g-j">本期未生成卡片（T04 第二轮综述 + 4 张卡片已占满人工复核时间）；**建议下期复核**。</td></tr>
+<tr><td class="g-dt">2026-11-30</td><td class="g-dt">10.1016/j.xplc.2026.102206</td><td class="g-t">A pan-genome transposable element library reveals their evolutionary dynamics and associated regulatory and epigenomic variations in soybean</td><td class="g-j">本期未生成卡片（T04 第二轮综述 + 4 张卡片已占满人工复核时间）；**建议下期复核**。</td></tr>
+<tr><td class="g-dt">2026-11-29</td><td class="g-dt">10.1111/jipb.70461</td><td class="g-t">Natural variation at the functionally diverged GmGPAT9b locus determines seed size and weight in soybean</td><td class="g-j">本期未生成卡片（T04 第二轮综述 + 4 张卡片已占满人工复核时间）；**建议下期复核**。</td></tr>
+<tr><td class="g-dt">2026-11-28</td><td class="g-dt">10.1007/s00299-026-04022-1</td><td class="g-t">Next-generation seed priming in cereals and legumes: leveraging nanotechnology, physical modalities, and AI-driven machine learning for climate-resilient food security</td><td class="g-j">本期未生成卡片（T04 第二轮综述 + 4 张卡片已占满人工复核时间）；**建议下期复核**。</td></tr>
+<tr><td class="g-dt">2026-12-02</td><td class="g-dt">10.64898/2026.11.30.770189</td><td class="g-t">Screening development-altering candidate effectors from a plant-parasitic cyst nematode</td><td class="g-j">本期未生成卡片（T04 第二轮综述 + 4 张卡片已占满人工复核时间）；**建议下期复核**。</td></tr>
+<tr><td class="g-dt">2026-12-02</td><td class="g-dt">10.64898/2026.11.30.770135</td><td class="g-t">A class I KNOTTED1-like homeobox gene PgKN1A is a candidate for a gene regulating flowering time in pearl millet</td><td class="g-j">本期未生成卡片（T04 第二轮综述 + 4 张卡片已占满人工复核时间）；**建议下期复核**。</td></tr>
+<tr><td class="g-dt">2026-12-02</td><td class="g-dt">10.64898/2026.11.30.770132</td><td class="g-t">Genome-Wide Analysis Reveals an Immune-Response-Like Transcriptional Program in Aluminum-Exposed Arabidopsis thaliana Roots</td><td class="g-j">本期未生成卡片（T04 第二轮综述 + 4 张卡片已占满人工复核时间）；**建议下期复核**。</td></tr>
+<tr><td class="g-dt">2026-12-02</td><td class="g-dt">10.22541/authorea.15013176/v1</td><td class="g-t">Life Strategy Variation in Co-occurring Ants: A Fast-Slow Continuum and Its Ecological Correlates</td><td class="g-j">本期未生成卡片（T04 第二轮综述 + 4 张卡片已占满人工复核时间）；**建议下期复核**。</td></tr>
+<tr><td class="g-dt">2026-12-01</td><td class="g-dt">10.64898/2026.11.29.769794</td><td class="g-t">Functional conservation amid diversification of coiled-coil NLR immune receptors across land plants</td><td class="g-j">本期未生成卡片（T04 第二轮综述 + 4 张卡片已占满人工复核时间）；**建议下期复核**。</td></tr>
+<tr><td class="g-dt">2026-12-01</td><td class="g-dt">10.64898/2026.11.29.769959</td><td class="g-t">Multiple genetic routes underlie tolerance to continuous light-induced chlorosis in tomato</td><td class="g-j">本期未生成卡片（T04 第二轮综述 + 4 张卡片已占满人工复核时间）；**建议下期复核**。</td></tr>
+<tr><td class="g-dt">2026-12-01</td><td class="g-dt">10.64898/2026.11.26.769551</td><td class="g-t">Predicting inbreeding tolerance reveals opportunities for accelerated diploid hybrid potato breeding</td><td class="g-j">本期未生成卡片（T04 第二轮综述 + 4 张卡片已占满人工复核时间）；**建议下期复核**。</td></tr>
+<tr><td class="g-dt">2026-11-30</td><td class="g-dt">10.64898/2026.11.28.26367543</td><td class="g-t">Adherence of the Mediterranean diet and risk of breast cancer: a genome-wide association and Mendelian randomisation study</td><td class="g-j">本期未生成卡片（T04 第二轮综述 + 4 张卡片已占满人工复核时间）；**建议下期复核**。</td></tr>
+<tr><td class="g-dt">2026-11-30</td><td class="g-dt">10.20944/preprints202611.3061.v1</td><td class="g-t">GRAIN SIZE AND WEIGHT 7 Controls the Grain Size and Weight by the Gibberellin Pathway in Rice</td><td class="g-j">本期未生成卡片（T04 第二轮综述 + 4 张卡片已占满人工复核时间）；**建议下期复核**。</td></tr>
+<tr><td class="g-dt">2026-11-30</td><td class="g-dt">10.20944/preprints202611.3125.v1</td><td class="g-t">Functional Traits of the Rhizosphere Microbiome in Plant Nutrient Acquisition and Stress Physiology: Mechanisms, Context Dependence and Field Translation</td><td class="g-j">本期未生成卡片（T04 第二轮综述 + 4 张卡片已占满人工复核时间）；**建议下期复核**。</td></tr>
+<tr><td class="g-dt">2026-11-30</td><td class="g-dt">10.64898/2026.11.26.769539</td><td class="g-t">Pre-anthesis phases of wheat differ in their genetic and environmental control: implications for the critical period</td><td class="g-j">本期未生成卡片（T04 第二轮综述 + 4 张卡片已占满人工复核时间）；**建议下期复核**。</td></tr>
+<tr><td class="g-dt">2026-11-30</td><td class="g-dt">10.64898/2026.11.27.769675</td><td class="g-t">An expansive graph-based pangenome of the fungal wheat pathogen Zymoseptoria tritici</td><td class="g-j">本期未生成卡片（T04 第二轮综述 + 4 张卡片已占满人工复核时间）；**建议下期复核**。</td></tr>
+<tr><td class="g-dt">2026-11-30</td><td class="g-dt">10.64898/2026.11.27.769666</td><td class="g-t">Presence of Root Microbiota Dampens Metabolic Responses to Elicitors</td><td class="g-j">本期未生成卡片（T04 第二轮综述 + 4 张卡片已占满人工复核时间）；**建议下期复核**。</td></tr>
+<tr><td class="g-dt">2026-11-30</td><td class="g-dt">10.64898/2026.11.27.769639</td><td class="g-t">Drought Stress Reveals Variation in Agronomic Performance and Seed Composition among German Soybean Breeding Lines</td><td class="g-j">本期未生成卡片（T04 第二轮综述 + 4 张卡片已占满人工复核时间）；**建议下期复核**。</td></tr>
+<tr><td class="g-dt">2026-11-30</td><td class="g-dt">10.21203/rs.3.rs-11799694/v1</td><td class="g-t">Genome-wide analysis of the potato bZIP transcription factor family and preliminary functional analysis of StbZIP10 in response to late blight</td><td class="g-j">本期未生成卡片（T04 第二轮综述 + 4 张卡片已占满人工复核时间）；**建议下期复核**。</td></tr>
+<tr><td class="g-dt">2026-11-30</td><td class="g-dt">10.21203/rs.3.rs-11770606/v1</td><td class="g-t">The phytohormone Brassinosteroid (BR) alleviates low accumulated temperature (LAT)- induced growth inhibition in Brassica napus L</td><td class="g-j">本期未生成卡片（T04 第二轮综述 + 4 张卡片已占满人工复核时间）；**建议下期复核**。</td></tr>
+<tr><td class="g-dt">2026-11-30</td><td class="g-dt">10.21203/rs.3.rs-11763860/v1</td><td class="g-t">Fine mapping and transcriptomic dissection of YrCP-2BL, a major-effect adult-plant stripe rust resistance locus from club wheat</td><td class="g-j">本期未生成卡片（T04 第二轮综述 + 4 张卡片已占满人工复核时间）；**建议下期复核**。</td></tr>
+<tr><td class="g-dt">2026-11-28</td><td class="g-dt">10.64898/2026.11.27.769689</td><td class="g-t">Drivers of intraspecies mitochondrial genome evolution revealed by deep population sequencing of a major fungal wheat pathogen</td><td class="g-j">本期未生成卡片（T04 第二轮综述 + 4 张卡片已占满人工复核时间）；**建议下期复核**。</td></tr>
+</tbody></table></div></section>
+<section class="section" id="method">
+<div class="section-head"><span class="sh-k">09</span><h2>检索与核实说明</h2><span class="sh-count">口径 · 方法 · 局限</span></div>
+<div class="methodblock"><h3>1 · 时间窗口与「当天发表」的实际含义</h3><p>出刊日为 <b>2026-12-05</b>（Asia/Shanghai）。你的需求是检索「当天发表」的论文，但实测：<b>出刊日前 24 小时内，A/B/C 三层来源中没有任何一篇的实际首发日等于出刊日</b>。</p><p><b>原因</b>：Europe PMC 对最近 1–4 天的文献收录不完整，新论文从上线到入库通常滞后数天。这与工作区《论文周报/配置.md》第 5 节记录的实测经验一致。</p><p><b>本简报口径</b>：回看窗口设为 <b>7 天</b>（2026-12-04 → 2026-12-05），取该窗口内全部可索引到的、落在 12 个方向上的文献；<b>每篇均标注真实首发日</b>（卡片与速览表内），供你自行判断新鲜度。因此本日篇数是<b>下界而非全量</b>，且必然与次日/次轮出刊存在窗口重叠。</p></div>
+<div class="methodblock"><h3>2 · 来源分层（A / B / C）</h3><p><b>A 层（顶刊白名单，0 篇）</b>：Nature、Science、Cell、Nature Genetics、Nature Plants、Nature Communications、Science Advances、Molecular Plant、Nature Methods、Cell Host &amp;amp; Microbe。</p><p><b>B 层（专业期刊，2 篇）</b>：The Plant Cell、Plant Journal、Journal of Experimental Botany、New Phytologist、Plant Biotechnology Journal、Theoretical and Applied Genetics、Genome Biology、Horticulture Research、Plant Physiology、Plant Communications、Molecular Plant Pathology、Plant Cell Reports、Plant Science 等。</p><p><b>C 层（预印本，2 条）</b>：bioRxiv、Research Square、Preprints.org。<b>未经同行评审</b>，单独放入「延伸阅读」，不与主榜同等看待。</p><p>分层依据为期刊名映射——Europe PMC 返回的是缩写刊名（如 <code>Mol Plant</code>），必须先归一化再判定层级，映射表见 <code>fetch_daily.py</code> 的 <code>JOURNAL_MAP</code>。</p></div>
+<div class="methodblock"><h3>3 · 检索通道与可复现流程</h3><p><b>主通道</b>：Europe PMC REST API（<code>resultType=core</code> 取摘要原文）。按「期刊白名单 × 植物词 × 日期」与「方向检索式 × 期刊 × 日期」两轮交叉检索，再对预印本单独检索（<code>SRC:&amp;quot;PPR&amp;quot;</code>）。</p><p><b>作者与通讯作者</b>：Europe PMC 的 <code>authorList</code> <b>不提供通讯作者字段</b>，且对本批论文的 affiliation 为空；Crossref 的 <code>sequence</code> 也只区分 first/additional，<b>不是</b>通讯标记。因此通讯作者改用 <b>NCBI PubMed XML</b> 中 <code>Electronic address: &amp;lt;email&amp;gt;</code> 这一<b>出版商官方标记</b>判定；无该标记者回退「末位作者」惯例并明确标注为<b>推断</b>。姓名与单位另由 Crossref 补齐。</p><p><b>可复现流程</b>：<code>fetch_daily.py</code>（检索）→ <code>classify.py</code>（方向分类，含 13 例回归测试）→ <code>fetch_authors.py</code> + <code>fetch_corresponding.py</code>（作者）→ <code>merge_authors.py</code> → <code>assemble.py</code> → <code>build_report.py</code>（生成 HTML）→ <code>selfcheck.py</code>（自检）。</p></div>
+<div class="methodblock"><h3>4 · 已知局限与未核实项</h3><ul><li><b>索引延迟</b>：最近 1–4 天收录不完整，本日篇数为<b>下界</b>。</li><li><b>方向分类为关键词规则</b>（<code>classify.py</code>），已用 13 个真实样本做回归测试，并设置多层语境门（d1 须有基因层语境、d4 须有病害专有词或分子免疫证据、d5 须有免疫语境）以压制误标；但仍可能有漏标或误标，卡片内附「证据词」字段，便于复核判断依据。</li><li><b>通讯作者</b>：标 <b>通讯作者</b> 者依据 PubMed 官方 <code>Electronic address</code> 标记或期刊全文 <code>corresp</code> 字段；标<b>（推断）</b>者仅据末位作者惯例，<b>未经官方确认</b>。Wiley 系期刊部分文章网页被 Cloudflare 拦截，无法二次核对是否另有共同通讯。</li><li><b>作者「主要研究方向」</b>：仅在有明确公开来源时填写，并标注 confidence（confirmed / inferred / unconfirmed）；标 <b>unconfirmed</b> 者写明「未查到可靠公开信息」。<b>未展示任何年龄信息</b>（无可靠公开来源，且按你的要求省略）。</li><li><b>IF 值</b>为<b>整数近似值</b>，仅用于快速分层，不构成精确引用依据。</li><li><b>摘要</b>：英文为 Europe PMC <code>abstractText</code> <b>逐字原文</b>；若原文在数据库中截断（本次有数篇预印本出现），卡片内已明确标注截断位置，<b>不补写、不推测</b>缺失内容。</li></ul></div>
+</section>
+</main></div>
+<script>
+
+(function(){
+  "use strict";
+  var papers   = Array.prototype.slice.call(document.querySelectorAll('.paper'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.section[id]'));
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('#tocList a'));
+  var segs     = Array.prototype.slice.call(document.querySelectorAll('.seg'));
+  var fbtns    = Array.prototype.slice.call(document.querySelectorAll('.fbtn'));
+  var state    = document.querySelector('#filterState');
+  var empty    = document.querySelector('#emptyState');
+
+  var LABEL = {
+    all:'全部方向',
+    d1:'核心 · 抗病基因定位与克隆', d2:'核心 · GWAS 与关联分析', d3:'核心 · 泛基因组',
+    d4:'核心 · 水稻与作物抗病基因', d5:'核心 · NLR 与免疫受体',
+    t1:'专项 · 作物抗病基因克隆与挖掘', t2:'专项 · 群体水平泛基因组', t3:'专项 · 大规模 GWAS 分析',
+    t4:'专项 · AI / 大语言模型应用', t5:'专项 · AF3 结构预测与蛋白设计',
+    t6:'专项 · 免疫机制与 NLR-ID 演化', t7:'专项 · 免疫 Decoy 诱饵蛋白'
+  };
+
+  function matches(p, dir){
+    if (dir === 'all') return true;
+    if (p.dataset.dir === dir) return true;
+    return (p.dataset.tags || '').split(/\s+/).indexOf(dir) !== -1;
+  }
+
+  function applyFilter(dir){
+    papers.forEach(function(p){
+      p.classList.toggle('is-hidden', !matches(p, dir));
+    });
+    fbtns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.filter === dir)); });
+    segs.forEach(function(s){ s.setAttribute('aria-pressed', String(s.dataset.dir === dir)); });
+    if (state) state.textContent = LABEL[dir] || LABEL.all;
+
+    var shown = papers.filter(function(p){ return !p.classList.contains('is-hidden'); }).length;
+    if (empty) empty.classList.toggle('is-on', shown === 0);
+
+    sections.forEach(function(sec){
+      var body = sec.querySelectorAll('.paper');
+      if (!body.length) return;
+      var visible = Array.prototype.filter.call(body, function(p){
+        return !p.classList.contains('is-hidden');
+      }).length;
+      sec.style.display = (dir !== 'all' && visible === 0) ? 'none' : '';
+    });
+  }
+
+  fbtns.forEach(function(b){
+    b.addEventListener('click', function(){ applyFilter(b.dataset.filter); });
+  });
+  segs.forEach(function(s){
+    s.addEventListener('click', function(){
+      var next = s.getAttribute('aria-pressed') === 'true' ? 'all' : s.dataset.dir;
+      applyFilter(next);
+    });
+  });
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function setActive(id){
+    tocLinks.forEach(function(a){
+      a.classList.toggle('is-active', a.getAttribute('href') === '#' + id);
+    });
+  }
+
+  if ('IntersectionObserver' in window){
+    var seen = {};
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ seen[e.target.id] = e.isIntersecting ? e.intersectionRatio : 0; });
+      var best = null, bestRatio = 0;
+      Object.keys(seen).forEach(function(k){
+        if (seen[k] > bestRatio){ bestRatio = seen[k]; best = k; }
+      });
+      if (best) setActive(best);
+    }, { rootMargin:'-15% 0px -60% 0px', threshold:[0, .12, .3, .6] });
+    sections.forEach(function(s){ io.observe(s); });
+  }
+
+  tocLinks.forEach(function(a){
+    a.addEventListener('click', function(ev){
+      var el = document.querySelector(a.getAttribute('href'));
+      if (!el) return;
+      ev.preventDefault();
+      el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block:'start' });
+      setActive(a.getAttribute('href').slice(1));
+    });
+  });
+})();
+
+</script>
+</body></html>
