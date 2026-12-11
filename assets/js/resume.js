@@ -1,4 +1,4 @@
-// Handles mobile navigation, active section highlighting, and resource page controls.
+// Handles mobile navigation, active section highlighting, and resource card light effects.
 const navToggle = document.querySelector("[data-nav-toggle]");
 const nav = document.querySelector("[data-nav]");
 const year = document.querySelector("[data-year]");
@@ -30,51 +30,39 @@ if (navToggle && nav) {
   });
 }
 
-const resourcePager = document.querySelector("[data-resource-pager]");
-const resourcePages = [...document.querySelectorAll("[data-resource-page]")];
-const resourcePrev = document.querySelector("[data-resource-prev]");
-const resourceNext = document.querySelector("[data-resource-next]");
-const resourceStatus = document.querySelector("[data-resource-status]");
-const resourceTitle = document.querySelector("[data-resource-title]");
+const resourceCards = [...document.querySelectorAll("[data-resource-card]")];
 
-if (
-  resourcePager &&
-  resourcePages.length > 1 &&
-  resourcePrev &&
-  resourceNext &&
-  resourceStatus &&
-  resourceTitle
-) {
-  let currentResourcePage = 0;
+resourceCards.forEach((card) => {
+  card.addEventListener("pointermove", (event) => {
+    const bounds = card.getBoundingClientRect();
+    const pointerX = ((event.clientX - bounds.left) / bounds.width) * 100;
+    const pointerY = ((event.clientY - bounds.top) / bounds.height) * 100;
 
-  resourcePager.classList.add("is-enhanced");
-
-  const renderResourcePage = () => {
-    resourcePages.forEach((page, index) => {
-      page.hidden = index !== currentResourcePage;
-    });
-
-    resourcePrev.disabled = currentResourcePage === 0;
-    resourceNext.disabled = currentResourcePage === resourcePages.length - 1;
-    resourceStatus.textContent = `${currentResourcePage + 1} / ${resourcePages.length}`;
-    resourceTitle.textContent = resourcePages[currentResourcePage].dataset.resourceLabel;
-  };
-
-  resourcePrev.addEventListener("click", () => {
-    if (currentResourcePage > 0) {
-      currentResourcePage -= 1;
-      renderResourcePage();
-    }
+    card.style.setProperty("--pointer-x", `${pointerX}%`);
+    card.style.setProperty("--pointer-y", `${pointerY}%`);
   });
 
-  resourceNext.addEventListener("click", () => {
-    if (currentResourcePage < resourcePages.length - 1) {
-      currentResourcePage += 1;
-      renderResourcePage();
-    }
+  card.addEventListener("pointerleave", () => {
+    card.style.setProperty("--pointer-x", "50%");
+    card.style.setProperty("--pointer-y", "50%");
   });
+});
 
-  renderResourcePage();
+const main = document.querySelector("main");
+const orderedSections = [
+  document.querySelector(".hero"),
+  document.querySelector("#education"),
+  document.querySelector("#publications"),
+  document.querySelector("#awards"),
+  document.querySelector("#about"),
+  document.querySelector("#projects"),
+  document.querySelector("#open-source-blog"),
+  document.querySelector("#tech-stack"),
+  document.querySelector("#contact"),
+].filter(Boolean);
+
+if (main && orderedSections.length) {
+  main.append(...orderedSections);
 }
 
 const setActiveLink = () => {

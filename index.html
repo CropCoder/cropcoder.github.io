@@ -55,7 +55,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
     <link rel="manifest" href="images/site.webmanifest">
-    <link rel="stylesheet" href="assets/css/resume.css?v=20261211f">
+    <link rel="stylesheet" href="assets/css/resume.css?v=20261211r">
   </head>
   <body class="home">
     <header class="site-header" data-header>
@@ -69,10 +69,9 @@
       <nav id="site-nav" class="site-nav" data-nav aria-label="Primary">
         <a href="#home">Home</a>
         <a href="#education">Education</a>
-        <a href="#research">Research</a>
-        <a href="#life">Practice</a>
         <a href="#publications">Publications</a>
-        <a href="#resources">Resources</a>
+        <a href="#awards">Awards</a>
+        <a href="#about">About</a>
         <a href="blog/index.html">Blog</a>
         <a href="newpaper/">Literature</a>
         <a href="#contact">Contact</a>
@@ -82,14 +81,14 @@
     <main>
       <div id="home" class="scroll-anchor"></div>
       <section class="hero section">
-        <aside class="hero-identity" aria-label="Portrait and name">
+        <aside class="hero-identity" aria-label="Portrait of Jiwen Zhao">
           <img src="images/zhaojiwen-fangxing.jpg" alt="Portrait of Jiwen Zhao" decoding="async" width="160" height="160">
-          <h1 class="hero-identity__name">
-            <span class="hero-name-en">Jiwen Zhao</span>
-          </h1>
         </aside>
 
         <div class="hero-copy">
+          <h1 class="hero-identity__name">
+            <span class="hero-name-en">Jiwen Zhao</span>
+          </h1>
           <p class="hero-role">Ph.D. Candidate in Genetics, Chinese Academy of Sciences</p>
           <p class="hero-focus">Wheat rust resistance · NLR pan-genomics · GWAS · reproducible bioinformatics</p>
           <ul class="contact-lines" aria-label="Profile details">
@@ -111,6 +110,15 @@
             <a class="button button-secondary" href="https://scholar.google.com/citations?user=wOeWxxUAAAAJ">Google Scholar</a>
           </div>
         </div>
+
+        <aside class="hero-links" aria-label="Quick links">
+          <p class="hero-links__title">Quick Links</p>
+          <a href="https://github.com/CropCoder">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="https://blog.csdn.net/ZaoJewin">CSDN <span aria-hidden="true">↗</span></a>
+          <a href="https://wheat.dftianyi.com">LWRR <span aria-hidden="true">↗</span></a>
+          <a href="https://scholar.google.com/citations?user=wOeWxxUAAAAJ">Google Scholar <span aria-hidden="true">↗</span></a>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Zhao+J&amp;cauthor_id=39429882">PubMed <span aria-hidden="true">↗</span></a>
+        </aside>
       </section>
 
       <section id="education" class="section" aria-labelledby="education-heading">
@@ -120,7 +128,7 @@
         <div class="edu-timeline">
           <article class="edu-card">
             <div class="edu-logo">
-              <img src="images/institutions/ucas.png" alt="University of Chinese Academy of Sciences emblem" loading="lazy" decoding="async" width="64" height="64">
+              <img src="images/institutions/ucas.png" alt="University of Chinese Academy of Sciences emblem" decoding="async" width="64" height="64">
             </div>
             <div class="edu-body">
               <div class="edu-header">
@@ -140,7 +148,7 @@
           </article>
           <article class="edu-card">
             <div class="edu-logo">
-              <img src="images/institutions/northwest-af-university.png?v=20261211" alt="Northwest A&amp;F University emblem" loading="lazy" decoding="async" width="64" height="64">
+              <img src="images/institutions/northwest-af-university.png?v=20261211" alt="Northwest A&amp;F University emblem" decoding="async" width="64" height="64">
             </div>
             <div class="edu-body">
               <div class="edu-header">
@@ -167,7 +175,7 @@
           </article>
           <article class="edu-card">
             <div class="edu-logo">
-              <img src="images/institutions/southwest-university.png" alt="Southwest University emblem" loading="lazy" decoding="async" width="64" height="64">
+              <img src="images/institutions/southwest-university.png" alt="Southwest University emblem" decoding="async" width="64" height="64">
             </div>
             <div class="edu-body">
               <div class="edu-header">
@@ -183,9 +191,39 @@
         </div>
       </section>
 
-      <section id="research" class="section" aria-labelledby="research-heading">
+      <section id="awards" class="section awards-section" aria-labelledby="awards-heading">
         <div class="section-heading">
-          <h2 id="research-heading">Research</h2>
+          <h2 id="awards-heading">Awards and Honors</h2>
+        </div>
+        <div class="awards-list">
+          <article class="award-item">
+            <span class="award-year">2025</span>
+            <div>
+              <h3>Academic Paper Second Prize</h3>
+              <p>State Key Laboratory of Crop Stress Biology for Arid Areas, Northwest A&amp;F University</p>
+            </div>
+          </article>
+          <article class="award-item">
+            <span class="award-year">2025</span>
+            <div>
+              <h3>Outstanding Master's Thesis Award</h3>
+              <p>Northwest A&amp;F University</p>
+            </div>
+          </article>
+          <article class="award-item">
+            <span class="award-year">2025</span>
+            <div>
+              <h3>Outstanding Poster Award</h3>
+              <p>Crop Disease Resistance Academic Conference, Yazhouwan National Laboratory</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="projects" class="section" aria-labelledby="projects-heading">
+        <span id="research" class="scroll-anchor"></span>
+        <div class="section-heading">
+          <h2 id="projects-heading">Project Experience</h2>
         </div>
         <div class="focus-grid">
           <article>
@@ -228,32 +266,45 @@
         </div>
       </section>
 
-      <section id="life" class="section" aria-labelledby="life-heading">
+      <section id="open-source-blog" class="section about-detail-section" aria-labelledby="open-source-blog-heading">
         <div class="section-heading">
-          <h2 id="life-heading">Academic practice</h2>
+          <h2 id="open-source-blog-heading">Open-source Blog</h2>
         </div>
-        <div class="life-grid">
-          <article class="life-card">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6ZM6 20V4h7v5h5v11H6Z"/><path d="M8 12h8v2H8v-2Zm0 4h8v2H8v-2Zm0-8h5v2H8V8Z"/></svg>
-            <h3>Technical Writing</h3>
-            <p>Authored 180+ bioinformatics analysis notes on <a href="https://blog.csdn.net/ZaoJewin">CSDN</a> with 300K+ cumulative reads, covering genomics, population genetics, transcriptomics, bioinformatics tools, and R statistical programming.</p>
-          </article>
-          <article class="life-card">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2Zm-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9Z"/></svg>
-            <h3>Learning &amp; Reflection</h3>
-            <p>Regularly summarizing and reviewing research progress, organizing personal notes, and iteratively refining a knowledge framework. Revisiting bioinformatics challenges and solutions to deepen understanding and improve analytical workflows.</p>
-          </article>
-          <article class="life-card">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3Zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3Zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5Zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5Z"/></svg>
-            <h3>Knowledge Sharing</h3>
-            <p>Driven by passion and curiosity, actively sharing learning experiences and exchanging ideas with peers. Bridging scientific questions with practical skills through continuous learning in statistics and multi-omics data analysis.</p>
-          </article>
-          <article class="life-card">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></svg>
-            <h3>Tool Development</h3>
-            <p>Contributed to team-built batch analysis pipelines for wheat disease resistance genes, including haplotype analysis tools and candidate gene variant site analysis, with a strong interest in statistical approaches to biological big data.</p>
-          </article>
+        <div class="about-link-grid">
+          <a href="blog/gwas-analysis.html">
+            <strong>GWAS Analysis</strong>
+            <span>Population design, association models, and candidate gene interpretation.</span>
+          </a>
+          <a href="blog/rice-disease-resistance.html">
+            <strong>Rice Disease Resistance</strong>
+            <span>R gene cloning, molecular mechanisms, and design breeding.</span>
+          </a>
+          <a href="blog/pangenome-research.html">
+            <strong>Pan-genome Research</strong>
+            <span>Assembly, PAV/SV analysis, haplotypes, and functional interpretation.</span>
+          </a>
+          <a href="blog/hpc-gpu-genomics.html">
+            <strong>HPC &amp; GPU for Genomics</strong>
+            <span>Cluster design, workflow managers, storage, and reproducibility.</span>
+          </a>
         </div>
+      </section>
+
+      <section id="tech-stack" class="section about-detail-section" aria-labelledby="tech-stack-heading">
+        <div class="section-heading">
+          <h2 id="tech-stack-heading">Tech Stack</h2>
+        </div>
+        <ul class="tech-stack-list" aria-label="Technical skills">
+          <li>R</li>
+          <li>Python</li>
+          <li>Shell scripting</li>
+          <li>GWAS</li>
+          <li>Population genomics</li>
+          <li>Pan-genome analysis</li>
+          <li>NLR annotation</li>
+          <li>Reproducible visualization</li>
+          <li>HPC &amp; GPU workflows</li>
+        </ul>
       </section>
 
       <section id="publications" class="section publications-section" aria-labelledby="publications-heading">
@@ -267,7 +318,7 @@
           <div>
             <span class="journal-label">Stress Biology 2025</span>
             <h3><a href="https://doi.org/10.1007/s44154-025-00232-x">LWRR: Landscape of Wheat Rust Resistance towards practical breeding design</a></h3>
-            <p><strong>Jiwen Zhao</strong>, Haitao Dong, Jinyu Han, Jingrui Ou, Tiantian Chen, Yuze Wang, Shengjie Liu, Rui Yu, Zhensheng Kang, Dejun Han, Qingdong Zeng, Xiaojie Wang, Shengwei Ma and Jianhui Wu.</p>
+            <p><strong class="author-self">Jiwen Zhao</strong>, Haitao Dong, Jinyu Han, Jingrui Ou, Tiantian Chen, Yuze Wang, Shengjie Liu, Rui Yu, Weijun Zheng, Chunlian Li, Zhensheng Kang, Dejun Han, Qingdong Zeng, Xiaojie Wang, Shengwei Ma and Jianhui Wu.</p>
             <div class="pub-links">
               <a class="text-link" href="https://wheat.dftianyi.com">Visit LWRR</a>
               <a class="text-link" href="pdf/2025%20-%20LWRR%20Landscape%20of%20Wheat%20Rust%20Resistance%20towards%20practical%20breeding%20design.pdf" download>Download PDF</a>
@@ -278,155 +329,116 @@
         <ol class="publication-list">
           <li>
             <div>
-              <h3><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=wOeWxxUAAAAJ&amp;citation_for_view=wOeWxxUAAAAJ:roLk4NBRz8UC">A regulatory network promotes apoplastic alkalinization to prime plant immunity in tissues distal to site of infection</a></h3>
-              <p>H Wang, X Li, K Zhai, J Rhodes, T Sang, <strong>J Zhao</strong>, Y Gao, S Ma, B Song, et al.</p>
+              <h3><a href="https://doi.org/10.1016/j.cell.2026.01.027">A regulatory network promotes apoplastic alkalinization to prime plant immunity in tissues distal to site of infection</a></h3>
+              <p>Hongze Wang, Xiuming Li, Keran Zhai, Jack Rhodes, Tian Sang, <strong class="author-self">Jiwen Zhao</strong>, Yong Gao, Shengwei Ma, Beibei Song, Qing Pan, Meijuan Hu, Peiyong Xin, Jinfang Chu, Pengcheng Wang, Cyril Zipfel and Jian-Min Zhou.</p>
+              <div class="publication-identifiers">
+                <a href="https://doi.org/10.1016/j.cell.2026.01.027">DOI: 10.1016/j.cell.2026.01.027</a>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/41742413/">PMID: 41742413</a>
+              </div>
             </div>
             <span class="journal-label">Cell 2026</span>
           </li>
           <li>
             <div>
-              <h3><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=wOeWxxUAAAAJ&amp;citation_for_view=wOeWxxUAAAAJ:Se3iqnhoufwC">Genomics-driven discovery of superior alleles and genes for yellow rust resistance in wheat</a></h3>
-              <p>J Wu, S Ma, J Niu, W Sun, H Dong, S Zheng, <strong>J Zhao</strong>, S Liu, R Yu, Y Li, et al.</p>
+              <h3><a href="https://doi.org/10.1038/s41588-025-02259-2">Genomics-driven discovery of superior alleles and genes for yellow rust resistance in wheat</a></h3>
+              <p>Jianhui Wu, Shengwei Ma, Jianqing Niu, Weihang Sun, Haitao Dong, Shusong Zheng, <strong class="author-self">Jiwen Zhao</strong>, Shengjie Liu, Rui Yu, Ying Li, Jinyu Han, Yimin Wang, Tiantian Chen, Chuanliang Zhang, Wenjing Zhang, Bingyou Ding, Lu Chang, Wenbo Xue, Weijun Zheng, Chunlian Li, Dejun Han, Zhensheng Kang, Qingdong Zeng and Hong-Qing Ling.</p>
+              <div class="publication-identifiers">
+                <a href="https://doi.org/10.1038/s41588-025-02259-2">DOI: 10.1038/s41588-025-02259-2</a>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/40696174/">PMID: 40696174</a>
+              </div>
             </div>
             <span class="journal-label">Nature Genetics 2025</span>
           </li>
           <li>
             <div>
-              <h3><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=wOeWxxUAAAAJ&amp;citation_for_view=wOeWxxUAAAAJ:ufrVoPGSRksC">ImageGP 2 for enhanced data visualization and reproducible analysis in biomedical research</a></h3>
-              <p>T Chen, YX Liu, T Chen, M Yang, S Fan, M Shi, B Wei, H Lv, W Cao, et al.</p>
+              <h3><a href="https://doi.org/10.1002/imt2.239">ImageGP 2 for enhanced data visualization and reproducible analysis in biomedical research</a></h3>
+              <p>Tong Chen, Yong-Xin Liu, Tao Chen, Mei Yang, Siqing Fan, Minglei Shi, Buqing Wei, Huijiao Lv, Wandi Cao, Chongming Wang, Jianzhou Cui, <strong class="author-self">Jiwen Zhao</strong>, Yilai Han, Jiao Xi, Ziqiang Zheng and Luqi Huang.</p>
+              <div class="publication-identifiers">
+                <a href="https://doi.org/10.1002/imt2.239">DOI: 10.1002/imt2.239</a>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/39429882/">PMID: 39429882</a>
+              </div>
             </div>
             <span class="journal-label">iMeta 2024</span>
           </li>
           <li>
             <div>
-              <h3><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=wOeWxxUAAAAJ&amp;citation_for_view=wOeWxxUAAAAJ:UebtZRa9Y70C">The wheat Yr6 locus, allelic to Pm5, harbors an NLR gene pair conferring stripe rust resistance</a></h3>
-              <p>W Sun, H Dong, S Liu, S Ma, Q Zeng, J Li, K Ke, W Yue, W Zhang, X Fang, et al.</p>
+              <h3><a href="https://doi.org/10.1016/j.xplc.2025.101541">The wheat Yr6 locus, allelic to Pm5, harbors an NLR gene pair conferring stripe rust resistance</a></h3>
+              <p>Weihang Sun, Haitao Dong, Shengjie Liu, Shengwei Ma, Qingdong Zeng, Jihu Li, Ke Ke, Wenjie Yue, Wenjing Zhang, Xinrui Fang, Jinyu Han, Xinying Zhou, <strong class="author-self">Jiwen Zhao</strong>, Guanghao Guo, Genying Li, Xinyou Cao, Weijun Zheng, Chunlian Li, Zhensheng Kang, Dejun Han, Zhiyong Liu, Gang Li, Xiaojie Wang and Jianhui Wu.</p>
+              <div class="publication-identifiers">
+                <a href="https://doi.org/10.1016/j.xplc.2025.101541">DOI: 10.1016/j.xplc.2025.101541</a>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/41035196/">PMID: 41035196</a>
+              </div>
             </div>
             <span class="journal-label">Plant Communications 2026</span>
           </li>
           <li>
             <div>
-              <h3><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=wOeWxxUAAAAJ&amp;citation_for_view=wOeWxxUAAAAJ:W7OEmFMy1HYC">Genetic dissection and identification of stripe rust resistance genes in the wheat cultivar Lanhangxuan 121</a></h3>
-              <p>Q Wu, L Liu, D Zhang, C Li, R Nie, J Duan, J Wan, <strong>J Zhao</strong>, J Cao, D Liu, et al.</p>
+              <h3><a href="https://doi.org/10.1007/s11032-024-01461-0">Genetic dissection and identification of stripe rust resistance genes in the wheat cultivar Lanhangxuan 121, a cultivar selected from a space mutation population</a></h3>
+              <p>Qimeng Wu, Lei Liu, Dandan Zhang, Chenchen Li, Ruiqi Nie, Jiangli Duan, Jufen Wan, <strong class="author-self">Jiwen Zhao</strong>, Jianghao Cao, Dan Liu, Shengjie Liu, Qilin Wang, Weijun Zheng, Qiang Yao, Zhensheng Kang, Wentao Zhang, Jiuyuan Du, Dejun Han, Changfa Wang, Jianhui Wu and Chunlian Li.</p>
+              <div class="publication-identifiers">
+                <a href="https://doi.org/10.1007/s11032-024-01461-0">DOI: 10.1007/s11032-024-01461-0</a>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/38449537/">PMID: 38449537</a>
+              </div>
             </div>
             <span class="journal-label">Molecular Breeding 2024</span>
           </li>
           <li>
             <div>
-              <h3><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=wOeWxxUAAAAJ&amp;citation_for_view=wOeWxxUAAAAJ:hqOjcs7Dif8C">Genome-wide association mapping and candidate genes analysis of high-throughput image descriptors for wheat frost tolerance</a></h3>
-              <p>R Yu, Y Liu, M Yuan, P Jiang, <strong>J Zhao</strong>, C Zhang, X Xu, Q Wang, Y Wang, et al.</p>
+              <h3><a href="https://doi.org/10.1007/s44154-025-00257-2">Genome-wide association mapping and candidate genes analysis of high-throughput image descriptors for wheat frost tolerance</a></h3>
+              <p>Rui Yu, Yixue Liu, Meng Yuan, Pingtao Jiang, <strong class="author-self">Jiwen Zhao</strong>, Chuanliang Zhang, Xiaowan Xu, Qilin Wang, Yuze Wang, Tiantian Chen, Jingrui Ou, Yihang Luo, Haitao Dong, Zhensheng Kang, Qingdong Zeng, Yusheng Zhao, Shouyang Liu, Baofeng Su, Dejun Han and Jianhui Wu.</p>
+              <div class="publication-identifiers">
+                <a href="https://doi.org/10.1007/s44154-025-00257-2">DOI: 10.1007/s44154-025-00257-2</a>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/41366184/">PMID: 41366184</a>
+              </div>
             </div>
             <span class="journal-label">Stress Biology 2025</span>
           </li>
         </ol>
       </section>
 
-      <section id="resources" class="section" aria-labelledby="resources-heading">
+      <section id="about" class="section" aria-labelledby="about-heading">
+        <span id="resources" class="scroll-anchor"></span>
         <div class="section-heading publication-heading">
-          <h2 id="resources-heading">Resources</h2>
+          <h2 id="about-heading">About</h2>
           <a class="text-link" href="newpaper/index.html">Daily Literature Briefing</a>
         </div>
-        <div class="resource-section resource-pager" data-resource-pager>
-          <div class="resource-pager__toolbar">
-            <p class="resource-pager__title" data-resource-title aria-live="polite">Profiles and platforms</p>
-            <div class="resource-pager__controls" aria-label="Resource pages">
-              <button class="resource-pager__button" type="button" data-resource-prev disabled>
-                <span aria-hidden="true">←</span>
-                <span>Previous</span>
-              </button>
-              <span class="resource-pager__status" data-resource-status aria-live="polite">1 / 3</span>
-              <button class="resource-pager__button" type="button" data-resource-next>
-                <span>Next</span>
-                <span aria-hidden="true">→</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="resource-page" data-resource-page data-resource-label="Profiles and platforms">
-            <div class="resource-grid">
-            <a href="https://wheat.dftianyi.com">
-              <strong>LWRR</strong>
-              <span>Landscape of Wheat Rust Resistance towards practical breeding design.</span>
-            </a>
-            <a href="https://github.com/CropCoder">
-              <strong>GitHub</strong>
-              <span>Open-source bioinformatics utilities and project work.</span>
-            </a>
-            <a href="https://www.researchgate.net/profile/Jiwen-Zhao-3">
-              <strong>ResearchGate</strong>
-              <span>Research profile and publication record.</span>
-            </a>
-            <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Zhao+J&amp;cauthor_id=39429882">
-              <strong>PubMed</strong>
-              <span>Biomedical publication indexing and coauthor records.</span>
-            </a>
-            </div>
-          </div>
-
-          <div class="resource-page" data-resource-page data-resource-label="Research notes and briefings">
-            <div class="blog-card-grid">
-            <a href="newpaper/" class="blog-card">
-              <div class="blog-card-icon">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6H2v14a2 2 0 0 0 2 2h14v-2H4V6Zm16-4H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2Zm0 14H8V4h12v12ZM10 6h2v2h-2V6Zm4 0h4v2h-4V6Zm-4 4h2v2h-2v-2Zm4 0h4v2h-4v-2Z"/></svg>
-              </div>
-              <div class="blog-card-body">
-                <span class="blog-card-tag">每日文献推荐</span>
-                <h3>Daily Literature Briefing — 每日文献推荐</h3>
-                <p>作物抗病基因组学每日文献简报归档：12 个方向的中英对照摘要、来源分层与可借鉴点。</p>
-                <span class="blog-card-link">Read more</span>
-              </div>
-            </a>
-            <a href="blog/gwas-analysis.html" class="blog-card">
-              <div class="blog-card-icon">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm0 2v14h14V5H5Zm3 3h8v2H8V8Zm0 4h8v2H8v-2Zm0 4h5v2H8v-2Z"/></svg>
-              </div>
-              <div class="blog-card-body">
-                <span class="blog-card-tag">GWAS</span>
-                <h3>GWAS Analysis: From Population Design to Candidate Gene Interpretation</h3>
-                <p>A practical note on association mapping, quality control, model choice, and candidate gene interpretation.</p>
-                <span class="blog-card-link">Read more</span>
-              </div>
-            </a>
-            <a href="blog/rice-disease-resistance.html" class="blog-card">
-              <div class="blog-card-icon">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2Zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93Zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39Z"/></svg>
-              </div>
-              <div class="blog-card-body">
-                <span class="blog-card-tag">Rice Disease</span>
-                <h3>Rice Disease Resistance: From R Gene Cloning to Molecular Design Breeding</h3>
-                <p>Progress on R gene cloning, molecular mechanisms, and molecular design breeding in rice.</p>
-                <span class="blog-card-link">Read more</span>
-              </div>
-            </a>
-            </div>
-          </div>
-
-          <div class="resource-page" data-resource-page data-resource-label="Computational workflows">
-            <div class="blog-card-grid">
-            <a href="blog/pangenome-research.html" class="blog-card">
-              <div class="blog-card-icon">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4v4H5V4Zm5 1h4v2h-4V5Zm5-1h4v4h-4V4ZM5 10h4v4H5v-4Zm5 1h4v2h-4v-2Zm5-1h4v4h-4v-4ZM5 16h4v4H5v-4Zm5 1h4v2h-4v-2Zm5-1h4v4h-4v-4Z"/></svg>
-              </div>
-              <div class="blog-card-body">
-                <span class="blog-card-tag">Pan-genome</span>
-                <h3>Pan-genome Research Notes: From Resource Construction to Functional Interpretation</h3>
-                <p>Practical notes on material selection, assembly and annotation, PAV/SV analysis, haplotype interpretation, and candidate gene validation.</p>
-                <span class="blog-card-link">Read more</span>
-              </div>
-            </a>
-            <a href="blog/hpc-gpu-genomics.html" class="blog-card">
-              <div class="blog-card-icon">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2v2h14V7H5ZM4 13h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1Zm1 2v2h14v-2H5ZM6 8h2v1H6V8Zm0 8h2v1H6v-1Z"/></svg>
-              </div>
-              <div class="blog-card-body">
-                <span class="blog-card-tag">HPC &amp; GPU</span>
-                <h3>HPC and GPU Servers for Large-Scale Genomics Analysis</h3>
-                <p>Matching genomics workloads to CPU and GPU hardware, cluster architecture, workflow managers, storage, and reproducibility.</p>
-                <span class="blog-card-link">Read more</span>
-              </div>
-            </a>
-            </div>
-          </div>
+        <div class="resource-hub resource-hub--about" aria-label="About resource index">
+          <a class="resource-hub__item" data-resource-card href="https://wheat.dftianyi.com">
+            <span class="resource-hub__top">
+              <span class="resource-hub__index">01</span>
+              <svg class="resource-hub__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v4H4V4Zm0 6h16v4H4v-4Zm0 6h16v4H4v-4Z"/></svg>
+            </span>
+            <h3>Resources</h3>
+            <p>LWRR, author profiles, publication indexes, literature archives, and research platforms.</p>
+            <span class="resource-hub__action">Open resources <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></span>
+          </a>
+          <a class="resource-hub__item" data-resource-card href="#projects">
+            <span class="resource-hub__top">
+              <span class="resource-hub__index">02</span>
+              <svg class="resource-hub__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5 1.5-1.5L5.5 12 9.5 8.5 8 7Zm8 0-1.5 1.5 4 3.5-4 3.5L16 17l5-5-5-5ZM13.5 4l-3 16h2l3-16h-2Z"/></svg>
+            </span>
+            <h3>Projects</h3>
+            <p>FastNLR, SeqMatcher, and computational tools for crop genomics and disease resistance.</p>
+            <span class="resource-hub__action">View projects <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></span>
+          </a>
+          <a class="resource-hub__item" data-resource-card href="#open-source-blog">
+            <span class="resource-hub__top">
+              <span class="resource-hub__index">03</span>
+              <svg class="resource-hub__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l11-11-4-4L4 16v4Zm12-16 1.5-1.5a2 2 0 0 1 3 3L19 7l-3-3Z"/></svg>
+            </span>
+            <h3>Open-source Blog</h3>
+            <p>Methods notes on GWAS, pan-genomes, crop disease resistance, and HPC workflows.</p>
+            <span class="resource-hub__action">Read the blog <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></span>
+          </a>
+          <a class="resource-hub__item" data-resource-card href="#tech-stack">
+            <span class="resource-hub__top">
+              <span class="resource-hub__index">04</span>
+              <svg class="resource-hub__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-6.5 8.5L12 15l6.5-3.5 2.5 1.5-9 5-9-5 2.5-1.5Zm0 5L12 20l6.5-3.5 2.5 1.5-9 5-9-5 2.5-1.5Z"/></svg>
+            </span>
+            <h3>Tech Stack</h3>
+            <p>R, Python, shell, GWAS, pangenomics, NLR annotation, and reproducible analysis.</p>
+            <span class="resource-hub__action">Explore tools <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></span>
+          </a>
         </div>
       </section>
 
@@ -461,8 +473,10 @@
             <h3>Navigate</h3>
             <ul class="site-footer__list">
               <li><a href="#home">Home</a></li>
-              <li><a href="#research">Research</a></li>
+              <li><a href="#education">Education</a></li>
               <li><a href="#publications">Publications</a></li>
+              <li><a href="#awards">Awards</a></li>
+              <li><a href="#about">About</a></li>
               <li><a href="blog/index.html">Blog</a></li>
               <li><a href="newpaper/index.html">Daily Briefing</a></li>
               <li><a href="#contact">Contact</a></li>
@@ -505,6 +519,6 @@
       </div>
     </footer>
 
-    <script src="assets/js/resume.js?v=20261210"></script>
+    <script src="assets/js/resume.js?v=20261211m"></script>
   </body>
 </html>
