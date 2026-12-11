@@ -55,9 +55,9 @@
     <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
     <link rel="manifest" href="images/site.webmanifest">
-    <link rel="stylesheet" href="assets/css/resume.css">
+    <link rel="stylesheet" href="assets/css/resume.css?v=20261211f">
   </head>
-  <body>
+  <body class="home">
     <header class="site-header" data-header>
       <a class="brand" href="#home" aria-label="CropCoder home">CropCoder</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
@@ -70,7 +70,7 @@
         <a href="#home">Home</a>
         <a href="#education">Education</a>
         <a href="#research">Research</a>
-        <a href="#life">Life</a>
+        <a href="#life">Practice</a>
         <a href="#publications">Publications</a>
         <a href="#resources">Resources</a>
         <a href="blog/index.html">Blog</a>
@@ -82,10 +82,16 @@
     <main>
       <div id="home" class="scroll-anchor"></div>
       <section class="hero section">
+        <aside class="hero-identity" aria-label="Portrait and name">
+          <img src="images/zhaojiwen-fangxing.jpg" alt="Portrait of Jiwen Zhao" decoding="async" width="160" height="160">
+          <h1 class="hero-identity__name">
+            <span class="hero-name-en">Jiwen Zhao</span>
+          </h1>
+        </aside>
+
         <div class="hero-copy">
-          <p class="section-kicker">CAS</p>
-          <h1>Jiwen Zhao</h1>
           <p class="hero-role">Ph.D. Candidate in Genetics, Chinese Academy of Sciences</p>
+          <p class="hero-focus">Wheat rust resistance · NLR pan-genomics · GWAS · reproducible bioinformatics</p>
           <ul class="contact-lines" aria-label="Profile details">
             <li>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V9l8-6 8 6v12h-5v-7H9v7H4Zm2-2h1v-7h10v7h1V10l-6-4.5L6 10v9Z"/></svg>
@@ -101,7 +107,7 @@
             </li>
           </ul>
           <div class="hero-actions">
-            <a class="button button-primary" href="mailto:zhaojiwen@yzwlab.cn">Email Me</a>
+            <a class="button button-primary" href="mailto:zhaojiwen@yzwlab.cn">Email</a>
             <a class="button button-secondary" href="https://scholar.google.com/citations?user=wOeWxxUAAAAJ">Google Scholar</a>
           </div>
         </div>
@@ -109,29 +115,41 @@
 
       <section id="education" class="section" aria-labelledby="education-heading">
         <div class="section-heading">
-          <p class="section-kicker">Education</p>
-          <h2 id="education-heading">Academic training</h2>
+          <h2 id="education-heading">Education</h2>
         </div>
         <div class="edu-timeline">
           <article class="edu-card">
-            <div class="edu-marker">
-              <span class="edu-degree">Doctor of Philosophy</span>
-              <span class="edu-year">2025 – Present</span>
+            <div class="edu-logo">
+              <img src="images/institutions/ucas.png" alt="University of Chinese Academy of Sciences emblem" loading="lazy" decoding="async" width="64" height="64">
             </div>
             <div class="edu-body">
-              <h3>Genetics</h3>
-              <p class="edu-school">University of Chinese Academy of Sciences</p>
+              <div class="edu-header">
+                <div>
+                  <p class="edu-school">University of Chinese Academy of Sciences</p>
+                  <h3>Ph.D. in Genetics</h3>
+                </div>
+                <span class="edu-year">2025 – Present</span>
+              </div>
               <p>Focused on crop disease resistance, actively engaging with cutting-edge advances in plant immunity while grounding research in both theory and practice. Developed expertise in NLR pan-genomics and applied machine learning and artificial intelligence techniques to crop disease resistance research, integrating computational approaches with biological discovery.</p>
+              <div class="edu-joint-training">
+                <span class="edu-visiting-label">Joint Training</span>
+                <strong>Yazhouwan National Laboratory</strong>
+                <p>Learning with the Crop Disease Resistance Mechanisms and Technology Team at the Frontier Interdisciplinary Innovation Research Center, with a focus on plant immunity, AI, disease-resistance gene discovery, pangenomics, and protein structure analysis.</p>
+              </div>
             </div>
           </article>
           <article class="edu-card">
-            <div class="edu-marker">
-              <span class="edu-degree">Master of Science</span>
-              <span class="edu-year">2022 – 2025</span>
+            <div class="edu-logo">
+              <img src="images/institutions/northwest-af-university.png?v=20261211" alt="Northwest A&amp;F University emblem" loading="lazy" decoding="async" width="64" height="64">
             </div>
             <div class="edu-body">
-              <h3>Crop Bioinformatics</h3>
-              <p class="edu-school">College of Agronomy, Northwest A&amp;F University</p>
+              <div class="edu-header">
+                <div>
+                  <p class="edu-school">College of Agronomy, Northwest A&amp;F University</p>
+                  <h3>M.Sc. in Crop Bioinformatics</h3>
+                </div>
+                <span class="edu-year">2022 – 2025</span>
+              </div>
               <p>Joined the Wheat Disease Resistance Genetics and Molecular Breeding group, focusing on mining stripe rust resistance loci via bioinformatics approaches and characterizing the utilization patterns and trends of resistance loci across different breeding regions and eras. Completed coursework in crop bioinformatics and phenomics.</p>
               <div class="edu-visiting">
                 <div class="edu-visiting-item">
@@ -148,13 +166,17 @@
             </div>
           </article>
           <article class="edu-card">
-            <div class="edu-marker">
-              <span class="edu-degree">Bachelor of Science</span>
-              <span class="edu-year">2018 – 2022</span>
+            <div class="edu-logo">
+              <img src="images/institutions/southwest-university.png" alt="Southwest University emblem" loading="lazy" decoding="async" width="64" height="64">
             </div>
             <div class="edu-body">
-              <h3>Agronomy</h3>
-              <p class="edu-school">College of Agronomy and Biotechnology, Southwest University</p>
+              <div class="edu-header">
+                <div>
+                  <p class="edu-school">College of Agronomy and Biotechnology, Southwest University</p>
+                  <h3>B.Sc. in Agronomy</h3>
+                </div>
+                <span class="edu-year">2018 – 2022</span>
+              </div>
               <p>Built a strong foundation through core coursework in genetics, crop breeding, and molecular biology. Completed a research internship at the Chongqing Potato Research Institute, where the primary focus was on the effects of water stress on sweet potato cultivation. Acquired essential laboratory and field research skills, deepening both practical agronomic knowledge and a lasting interest in crop genetics and breeding — which motivated the decision to pursue graduate studies in the field.</p>
             </div>
           </article>
@@ -163,8 +185,7 @@
 
       <section id="research" class="section" aria-labelledby="research-heading">
         <div class="section-heading">
-          <p class="section-kicker">Research Focus</p>
-          <h2 id="research-heading">Computational biology &amp; AI</h2>
+          <h2 id="research-heading">Research</h2>
         </div>
         <div class="focus-grid">
           <article>
@@ -209,8 +230,7 @@
 
       <section id="life" class="section" aria-labelledby="life-heading">
         <div class="section-heading">
-          <p class="section-kicker">Life</p>
-          <h2 id="life-heading">Learning, writing &amp; building</h2>
+          <h2 id="life-heading">Academic practice</h2>
         </div>
         <div class="life-grid">
           <article class="life-card">
@@ -238,10 +258,7 @@
 
       <section id="publications" class="section publications-section" aria-labelledby="publications-heading">
         <div class="section-heading publication-heading">
-          <div>
-            <p class="section-kicker">Selected Publications</p>
-            <h2 id="publications-heading">Recent papers and resources</h2>
-          </div>
+          <h2 id="publications-heading">Publications</h2>
           <a class="text-link" href="https://scholar.google.com/citations?user=wOeWxxUAAAAJ">View Google Scholar</a>
         </div>
 
@@ -306,14 +323,27 @@
 
       <section id="resources" class="section" aria-labelledby="resources-heading">
         <div class="section-heading publication-heading">
-          <div>
-            <p class="section-kicker">Tools and Resources</p>
-            <h2 id="resources-heading">Research outputs and profiles</h2>
-          </div>
+          <h2 id="resources-heading">Resources</h2>
           <a class="text-link" href="newpaper/index.html">Daily Literature Briefing</a>
         </div>
-        <div class="resource-section">
-          <div class="resource-grid">
+        <div class="resource-section resource-pager" data-resource-pager>
+          <div class="resource-pager__toolbar">
+            <p class="resource-pager__title" data-resource-title aria-live="polite">Profiles and platforms</p>
+            <div class="resource-pager__controls" aria-label="Resource pages">
+              <button class="resource-pager__button" type="button" data-resource-prev disabled>
+                <span aria-hidden="true">←</span>
+                <span>Previous</span>
+              </button>
+              <span class="resource-pager__status" data-resource-status aria-live="polite">1 / 3</span>
+              <button class="resource-pager__button" type="button" data-resource-next>
+                <span>Next</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="resource-page" data-resource-page data-resource-label="Profiles and platforms">
+            <div class="resource-grid">
             <a href="https://wheat.dftianyi.com">
               <strong>LWRR</strong>
               <span>Landscape of Wheat Rust Resistance towards practical breeding design.</span>
@@ -330,8 +360,11 @@
               <strong>PubMed</strong>
               <span>Biomedical publication indexing and coauthor records.</span>
             </a>
+            </div>
           </div>
-          <div class="blog-card-grid">
+
+          <div class="resource-page" data-resource-page data-resource-label="Research notes and briefings">
+            <div class="blog-card-grid">
             <a href="newpaper/" class="blog-card">
               <div class="blog-card-icon">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6H2v14a2 2 0 0 0 2 2h14v-2H4V6Zm16-4H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2Zm0 14H8V4h12v12ZM10 6h2v2h-2V6Zm4 0h4v2h-4V6Zm-4 4h2v2h-2v-2Zm4 0h4v2h-4v-2Z"/></svg>
@@ -365,6 +398,11 @@
                 <span class="blog-card-link">Read more</span>
               </div>
             </a>
+            </div>
+          </div>
+
+          <div class="resource-page" data-resource-page data-resource-label="Computational workflows">
+            <div class="blog-card-grid">
             <a href="blog/pangenome-research.html" class="blog-card">
               <div class="blog-card-icon">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4v4H5V4Zm5 1h4v2h-4V5Zm5-1h4v4h-4V4ZM5 10h4v4H5v-4Zm5 1h4v2h-4v-2Zm5-1h4v4h-4v-4ZM5 16h4v4H5v-4Zm5 1h4v2h-4v-2Zm5-1h4v4h-4v-4Z"/></svg>
@@ -387,14 +425,14 @@
                 <span class="blog-card-link">Read more</span>
               </div>
             </a>
+            </div>
           </div>
         </div>
       </section>
 
       <section id="contact" class="section contact-section" aria-labelledby="contact-heading">
-        <div>
-          <p class="section-kicker">Contact</p>
-          <h2 id="contact-heading">Collaboration welcome</h2>
+        <div class="contact-copy">
+          <h2 id="contact-heading">Contact</h2>
           <p>For collaboration on crop disease resistance, wheat genomics, scientific visualization, or bioinformatics platform development, please get in touch.</p>
         </div>
         <a class="button button-primary" href="mailto:zhaojiwen@yzwlab.cn">Send Email</a>
@@ -413,6 +451,10 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
               Sanya, Hainan, China
             </span>
+            <a class="site-footer__email" href="mailto:zhaojiwen@yzwlab.cn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm-.4 4.25-7.07 4.42a1 1 0 0 1-1.06 0L4.4 8.25 5.46 6.56 12 10.65l6.54-4.09 1.06 1.69Z"/></svg>
+              zhaojiwen@yzwlab.cn
+            </a>
           </div>
 
           <div class="site-footer__col">
@@ -434,7 +476,6 @@
               <li><a href="blog/rice-disease-resistance.html">Rice Disease Resistance</a></li>
               <li><a href="blog/pangenome-research.html">Pan-genome Research</a></li>
               <li><a href="blog/hpc-gpu-genomics.html">HPC &amp; GPU for Genomics</a></li>
-              <li><a href="newpaper/">每日文献推荐（Daily Literature）</a></li>
             </ul>
           </div>
 
@@ -464,6 +505,6 @@
       </div>
     </footer>
 
-    <script src="assets/js/resume.js"></script>
+    <script src="assets/js/resume.js?v=20261210"></script>
   </body>
 </html>
